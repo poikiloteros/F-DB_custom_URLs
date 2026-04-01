@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festivals and Society in Ptolemaic and Roman Egypt</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&family=Manrope:wght@300;400;500;600&family=GFS+Didot&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 
+                        heading: ['Cormorant Garamond', 'serif'], 
+                        subheading: ['Bodoni Moda', 'serif'], 
+                        body: ['Manrope', 'sans-serif'], 
+                        greek: ['"GFS Didot"', 'serif'] 
+                    },
+                    colors: { 
+                        ancient: { 50: '#F9F7F2', 100: '#EFEBE0', 200: '#DED6C4', 300: '#C7B69F', 400: '#A68F73', 500: '#8C7355', 600: '#6B543E', 800: '#3E3025', 900: '#261D16' }, 
+                        highlight: '#D9534F' 
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #A68F73; border-radius: 3px; }
+        
+        /* Reveal Animations */
+        .reveal-up { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-up.active { opacity: 1; transform: translateY(0); }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Staggered Hero Reveal */
+        .hero-title, .hero-subtitle { opacity: 0; transform: translateY(20px); }
+        .hero-title { animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards; }
+        .hero-subtitle { animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 1.8s forwards; }
+        @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* SVG Self-Drawing Animation */
+        .draw-line { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 3s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        @keyframes draw { to { stroke-dashoffset: 0; } }
+
+        .glass-panel { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); border: 1px solid rgba(166, 143, 115, 0.2); box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .leaflet-popup-content-wrapper { border-radius: 2px; font-family: 'Manrope', sans-serif; padding: 0; background: rgba(255, 255, 255, 0.98); border: 1px solid #C7B69F; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .leaflet-popup-content { margin: 10px; }
+        
+        @keyframes pulse-red { 0% { box-shadow: 0 0 0 0 rgba(217, 83, 79, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(217, 83, 79, 0); } 100% { box-shadow: 0 0 0 0 rgba(217, 83, 79, 0); } }
+        .marker-highlight { animation: pulse-red 2s infinite; border-color: #D9534F !important; background-color: #fff !important; z-index: 1000 !important; }
+
+        .admin-edit-btn { opacity: 0; pointer-events: none; transition: all 0.2s ease-in-out; position: absolute; top: 1rem; right: 1rem; z-index: 20; }
+        .group:hover .admin-edit-btn.is-admin { opacity: 1; pointer-events: auto; }
+        .auth-overlay { backdrop-filter: blur(4px); background: rgba(38, 29, 22, 0.4); }
+
+        .modal-transition { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        /* Custom scrollbar for the expanded table */
+        .table-wrapper::-webkit-scrollbar { height: 8px; }
+        .table-wrapper::-webkit-scrollbar-track { background: #F9F7F2; }
+        .table-wrapper::-webkit-scrollbar-thumb { background: #C7B69F; border-radius: 4px; }
+
+        /* Typography Resets: Reverting to Original Delicate Weights */
+        h1, h2, h3, h4, h5, h6, .font-heading {
+            font-weight: 400;
+        }
+        
+        .font-subheading {
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+        
+        .font-greek {
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+        
+    </style>
+
+</head>
+<body class="bg-ancient-50 text-ancient-900 font-body font-medium antialiased overflow-x-hidden flex flex-col h-screen">
+
+    <nav class="fixed w-full top-0 z-[600] bg-ancient-100/90 backdrop-blur-md border-b border-ancient-200/50 h-20 shrink-0">
+        <div class="px-6 md:px-10 h-full flex items-center justify-between w-full mx-auto">
+            <div class="flex items-center gap-4 shrink-0">
+                <a href="#home" onclick="switchMode('landing')" class="block relative w-8 h-12 group shrink-0">
+                    <svg viewBox="0 0 100 150" fill="none" class="absolute inset-0 w-full h-full text-ancient-900 group-hover:text-ancient-600 transition-colors" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path class="draw-line" d="M 64,26 C 62,22 58,22 56,26 C 56,32 64,34 68,26 C 72,16 60,8 52,16 C 42,26 40,40 36,80 C 32,115 30,135 20,135 C 10,135 6,120 12,110 C 18,98 32,98 34,110 C 36,118 30,122 26,120"/>
+                        <path class="draw-line" d="M 22,64 Q 45,62 70,60"/>
+                    </svg>
+                </a>
+                <div id="nav-db-title" class="hidden flex-col justify-center">
+                    <div class="font-heading text-xl md:text-2xl font-bold tracking-tight text-ancient-900 leading-none">Festivals <span class="text-ancient-400 italic font-subheading">&</span> Society</div>
+                    <div class="text-[9px] uppercase tracking-[0.2em] text-ancient-400 font-body font-bold mt-1">Database</div>
+                </div>
+            </div>
+
+            <!-- Header Links - Kept visible, but sub-links hidden dynamically in DB view -->
+            <div id="nav-landing-links" class="hidden md:flex flex-1 justify-center gap-8 text-[11px] font-bold uppercase tracking-[0.2em] text-ancient-600">
+                <a href="#/home" class="hover:text-ancient-900 transition-colors">Home</a>
+                <a href="#/project" class="nav-sub-link hover:text-ancient-900 transition-colors">Project</a>
+                <a href="#/blog" class="nav-sub-link hover:text-ancient-900 transition-colors">Blog</a>
+                <a href="#/team" class="nav-sub-link hover:text-ancient-900 transition-colors">Team</a>
+            </div>
+
+            <!-- Shown in Database -->
+            <div id="nav-db-search" class="hidden flex-1 max-w-xl mx-auto relative group">
+                <div class="relative z-50">
+                    <i class="fa-solid fa-search absolute left-4 top-1/2 -translate-y-1/2 text-ancient-400"></i>
+                    <input type="text" id="searchInput" placeholder="Search festivals, deities, or locations..." 
+                        class="w-full bg-white border border-ancient-200 rounded-full py-2.5 pl-12 pr-12 focus:outline-none focus:border-ancient-400 shadow-sm transition-all text-sm placeholder-ancient-300">
+                    <div class="absolute right-3 top-1/2 -translate-y-1/2">
+                        <button onclick="toggleAdvSearch()" class="text-ancient-400 hover:text-ancient-600 p-1.5 rounded-full hover:bg-ancient-50 transition-colors"><i class="fa-solid fa-sliders"></i></button>
+                    </div>
+                </div>
+                <div id="advSearchPanel" class="absolute top-full left-0 right-0 mt-3 bg-white border border-ancient-200 rounded shadow-2xl p-5 hidden flex-col gap-4 z-[600]">
+                    <div class="flex justify-between items-center border-b border-ancient-100 pb-2 mb-1">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-ancient-500">Advanced Filters</span>
+                        <button onclick="toggleAdvSearch()" class="text-ancient-300 hover:text-ancient-600"><i class="fa-solid fa-times"></i></button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label class="block text-[10px] uppercase text-ancient-400 mb-1.5">Deity</label><input type="text" id="advDeity" class="w-full text-xs border border-ancient-200 rounded p-2 bg-ancient-50 focus:outline-none focus:border-ancient-400"></div>
+                        <div><label class="block text-[10px] uppercase text-ancient-400 mb-1.5">Time/Date</label><input type="text" id="advTime" class="w-full text-xs border border-ancient-200 rounded p-2 bg-ancient-50 focus:outline-none focus:border-ancient-400"></div>
+                        <div class="col-span-2"><label class="block text-[10px] uppercase text-ancient-400 mb-1.5">Status / Tag</label><input type="text" id="advStatus" class="w-full text-xs border border-ancient-200 rounded p-2 bg-ancient-50 focus:outline-none focus:border-ancient-400"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="nav-db-tools" class="flex justify-end items-center gap-6 shrink-0 min-w-[150px]">
+                <button id="nav-enter-db-btn" onclick="switchMode('database')" class="text-ancient-900 hover:text-highlight transition-colors flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em]"><i class="fa-solid fa-box-archive text-sm"></i> Database</button>
+                <div id="nav-db-actions" class="hidden flex items-center gap-3">
+                    <div class="flex bg-white rounded p-1 border border-ancient-200 shadow-sm">
+                        <button onclick="switchDbView('map')" id="btnViewMap" class="px-3 py-1 rounded-sm text-xs font-bold uppercase tracking-widest transition-colors bg-ancient-100 text-ancient-800 shadow-sm">Map</button>
+                        <button onclick="switchDbView('grid')" id="btnViewGrid" class="px-3 py-1 rounded-sm text-xs font-bold uppercase tracking-widest transition-colors hover:bg-ancient-50 text-ancient-600">Grid</button>
+                        <button onclick="switchDbView('table')" id="btnViewTable" class="hidden px-3 py-1 rounded-sm text-xs font-bold uppercase tracking-widest transition-colors hover:bg-ancient-50 text-ancient-600">Table</button>
+                    </div>
+                    <button id="btnAdd" onclick="openEditModal()" class="hidden admin-only w-8 h-8 rounded-full bg-[#6B543E] text-white flex items-center justify-center hover:bg-[#3E3025] transition-colors shadow-sm"><i class="fa-solid fa-plus text-xs"></i></button>
+                    <button id="btnExport" onclick="downloadBackup()" class="hidden admin-only h-8 px-3 rounded bg-ancient-100 text-ancient-800 border border-ancient-200 flex items-center justify-center hover:bg-ancient-200 transition-colors shadow-sm text-[10px] font-bold uppercase tracking-widest" title="Export JSON Backup">
+                        <i class="fa-solid fa-download mr-1.5"></i> Export
+                    </button>
+                    <button onclick="toggleAuthModal()" id="btnAuth" class="text-ancient-400 hover:text-ancient-800 transition-colors p-2"><i class="fa-solid fa-key"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Scroll smooth added to parent scroll container -->
+    <main id="landing-view" class="block w-full flex-1 overflow-y-auto scroll-smooth pt-20">
+        <section id="home" class="relative min-h-screen bg-ancient-100 flex flex-col items-center justify-center -mt-20">
+            <div class="mb-10 w-32 h-44 z-10">
+                <svg viewBox="0 0 100 150" fill="none" class="w-full h-full text-ancient-900" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="draw-line" d="M 64,26 C 62,22 58,22 56,26 C 56,32 64,34 68,26 C 72,16 60,8 52,16 C 42,26 40,40 36,80 C 32,115 30,135 20,135 C 10,135 6,120 12,110 C 18,98 32,98 34,110 C 36,118 30,122 26,120"/>
+                    <path class="draw-line" d="M 22,64 Q 45,62 70,60"/>
+                </svg>
+            </div>
+            
+            <div class="text-center px-4 z-10">
+                <h1 class="font-heading text-6xl md:text-8xl text-ancient-900 tracking-tight hero-title">Festivals <span class="font-subheading italic text-5xl md:text-7xl font-light">&</span> Society</h1>
+                <p class="font-subheading text-2xl md:text-6xl text-ancient-600 mt-6 hero-subtitle">in Ptolemaic and Roman Egypt</p>
+            </div>
+            
+            <div class="absolute bottom-10 left-10 flex gap-6 items-center opacity-70 reveal-up delay-200">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/2880px_University_of_Vienna_Logo.png" alt="University of Vienna" class="h-10 mix-blend-multiply grayscale brightness-0">
+                <img src="https://cdn.brandfetch.io/idD89tPeew/w/400/h/400/theme/dark/icon.jpeg?c=1dxbfHSJFAPEGdCLU4o5B" alt="FWF" class="h-10 mix-blend-multiply opacity-90 rounded-sm">
+            </div>
+            <div class="absolute bottom-10 w-full flex justify-center reveal-up delay-300">
+                <a href="#project" class="text-ancient-400 hover:text-ancient-900 transition-colors animate-bounce p-4"><i class="fa-solid fa-arrow-down text-xl"></i></a>
+            </div>
+        </section>
+
+        <section id="project" class="py-12 lg:py-16 bg-ancient-50 relative">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <div class="lg:col-span-1 flex flex-col justify-start pt-2 pr-8 relative group">
+                    <button onclick="openAboutEditModal()" class="admin-edit-btn is-admin bg-white/80 hover:bg-white text-ancient-900 p-2 rounded backdrop-blur shadow-sm"><i class="fa-solid fa-pen"></i></button>
+                    <h2 id="about-preview-title" class="font-heading text-5xl text-ancient-900 mb-6 leading-tight reveal-up delay-100">About the <br>project</h2>
+                    <div id="about-preview-desc" class="text-ancient-700 font-body text-lg leading-relaxed mb-6 reveal-up delay-200 line-clamp-[12]">Egypt during the Hellenistic and Roman periods presents an extraordinary potential to explore the intersection of macro-historical forces with everyday social and economic life.</div>
+                    <button onclick="openAboutModal()" class="reveal-up delay-300 w-max flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-ancient-600 hover:text-ancient-900 transition-colors border-b border-ancient-300 hover:border-ancient-900 pb-1 mt-auto">Read Full Overview <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <div onclick="openFeaturedModal()" class="col-span-1 md:col-span-2 bg-[#261D16] text-ancient-100 min-h-[380px] rounded-sm shadow-sm flex flex-col justify-end relative group overflow-hidden hover:shadow-xl transition-all reveal-up delay-100 cursor-pointer">
+                        <button onclick="event.stopPropagation(); openCMSModal('featured')" class="admin-edit-btn bg-white/20 hover:bg-white text-white hover:text-ancient-900 p-2 rounded backdrop-blur z-20"><i class="fa-solid fa-pen"></i></button>
+                        <div id="feat-bg" class="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Papyrus_Oxyrhynchus_12.jpg/800px-Papyrus_Oxyrhynchus_12.jpg');"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent opacity-90 group-hover:opacity-100 transition-opacity z-0"></div>
+                        <div class="relative z-10 p-8 md:p-10 mt-auto w-full">
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-ancient-300 mb-3 block drop-shadow-md">Featured Object</span>
+                            <h3 id="feat-title" class="font-heading text-4xl mb-3 text-white drop-shadow-lg group-hover:text-ancient-200 transition-colors">Loading...</h3>
+                            <p id="feat-desc" class="text-sm text-ancient-100 font-body leading-relaxed max-w-2xl drop-shadow-md line-clamp-2"></p>
+                        </div>
+                    </div>
+                
+                    <div class="col-span-1 bg-ancient-100 p-8 rounded-sm shadow-sm relative group hover:shadow-md transition-all reveal-up delay-200 flex flex-col">
+                        <span class="text-[9px] font-bold uppercase tracking-widest text-ancient-500 mb-4 block">Project News</span>
+                        <div class="w-full aspect-[4/3] bg-ancient-200 mb-6 overflow-hidden rounded-sm relative shadow-inner shrink-0">
+                            <img id="news-img" src="" alt="News Image" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <h4 id="news-title" class="font-heading text-2xl text-ancient-900 mb-6 leading-tight flex-1">Loading...</h4>
+                        <a id="news-link" href="#blog" class="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-ancient-500 hover:text-ancient-900 transition-colors mt-auto border-b border-transparent hover:border-ancient-900 pb-1">Read Post <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    
+                    <div onclick="switchMode('database')" class="col-span-1 bg-[#D9534F] text-white p-8 rounded-sm shadow-sm flex flex-col items-center justify-center hover:bg-[#c9433f] cursor-pointer transition-colors reveal-up delay-300 group min-h-[250px]">
+                        <h3 class="font-heading text-4xl font-normal mb-8 text-center leading-tight">Search<br>Database</h3>
+                        <div class="w-12 h-12 rounded-full border border-white/30 flex items-center justify-center group-hover:bg-white group-hover:text-[#D9534F] transition-all">
+                            <i class="fa-solid fa-arrow-right text-xl group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="blog" class="py-24 bg-white border-t border-ancient-100">
+            <div class="max-w-7xl mx-auto px-6 reveal-up">
+                <div class="flex justify-between items-end mb-12">
+                    <h2 class="font-heading text-5xl text-ancient-900">Project blog</h2>
+                    <button onclick="openBlogEditModal()" class="admin-edit-btn bg-white/50 hover:bg-white text-ancient-900 p-2 rounded backdrop-blur"><i class="fa-solid fa-pen"></i></button>
+                </div>
+                <div id="blogContainer" class="grid grid-cols-1 md:grid-cols-2 gap-12"></div>
+            </div>
+        </section>
+
+        <section id="team" class="py-24 bg-ancient-100">
+            <div class="max-w-5xl mx-auto px-6 reveal-up">
+                <div class="bg-white p-2 flex flex-col md:flex-row gap-0 rounded shadow-xl border border-ancient-200 overflow-hidden relative group">
+                    <button onclick="openCMSModal('pi')" class="admin-edit-btn bg-ancient-100/70 hover:bg-white text-ancient-900 p-2 rounded backdrop-blur"><i class="fa-solid fa-pen"></i></button>
+                    <div class="w-full md:w-1/3 aspect-[3/4] md:aspect-auto bg-ancient-300 relative overflow-hidden">
+                        <img id="pi-img" src="https://altegeschichte.univie.ac.at/fileadmin/_processed_/csm_Chepel2024_547e415597.jpg" alt="Dr. Elena Chepel" class="absolute inset-0 w-full h-full object-cover object-top">
+                    </div>
+                    <div class="w-full md:w-2/3 p-10 md:p-14 flex flex-col justify-center">
+                        <span class="inline-block bg-ancient-200 text-ancient-800 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-sm mb-6 w-max">Principal Investigator</span>
+                        <h2 id="pi-name" class="font-heading text-5xl text-ancient-900 mb-2">Dr. Elena Chepel</h2>
+                        <p class="font-subheading italic text-2xl text-ancient-500 mb-8 border-b border-ancient-100 pb-8">University of Vienna</p>
+                        
+                        <div id="team-desc" class="space-y-4 font-body text-ancient-800 leading-relaxed">
+                            <p>Dr. Elena Chepel leads the <span class="italic font-subheading text-lg">Festivals and Society in Ptolemaic and Roman Egypt</span> project.</p>
+                        </div>
+                        
+                        <div class="flex flex-wrap gap-4 mt-8 pt-4">
+                            <a href="https://ucrisportal.univie.ac.at/en/persons/elena-chepel/" target="_blank" class="flex items-center gap-2 px-6 py-3 bg-white border border-ancient-300 text-ancient-900 text-[10px] font-bold uppercase tracking-widest hover:bg-ancient-100 transition-all rounded shadow-sm"><i class="fa-solid fa-university"></i> U:CRIS Profile</a>
+                            <a href="https://univie.academia.edu/ElenaChepel" target="_blank" class="flex items-center gap-2 px-6 py-3 bg-[#3E3025] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-black transition-all rounded shadow-md"><i class="fa-brands fa-researchgate"></i> Academia.edu</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Persistent Footer -->
+        <footer class="bg-[#261D16] text-[#DED6C4] py-12 border-t border-[#3E3025]">
+            <div class="max-w-screen-2xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="flex items-center gap-6">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/2880px_University_of_Vienna_Logo.png" alt="University of Vienna" class="h-10 w-auto object-contain invert brightness-0">
+                    <img src="https://cdn.brandfetch.io/idD89tPeew/w/400/h/400/theme/dark/icon.jpeg?c=1dxbfHSJFAPEGdCLU4o5B" alt="FWF" class="h-10 w-auto object-contain rounded-sm shadow-md mix-blend-screen opacity-90">
+                </div>
+                <div class="text-[9px] font-bold uppercase tracking-[0.15em] text-[#C7B69F] text-center md:text-right">
+                    <p>&copy; 2026 Dr. Elena Chepel</p>
+                    <p>&copy; 2026 Dr. Arkadiy Avdokhin (web design) </p>
+                    <p class="mt-2 text-[#8C7355]">FWF Project P 37192</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <main id="database-view" class="hidden flex-1 relative overflow-hidden flex flex-row w-full pt-20">
+        
+        <div id="searchResultsPanel" class="absolute left-6 top-6 bottom-6 w-80 bg-white/95 backdrop-blur-xl shadow-2xl border border-ancient-200 rounded z-[500] flex flex-col transform -translate-x-[120%] opacity-0 transition-all duration-300">
+            <div class="p-4 border-b border-ancient-100 flex justify-between items-center bg-ancient-50/50">
+                <h3 class="font-heading text-lg text-ancient-900">Search Results</h3>
+                <button onclick="closeSearchPanel()" class="text-ancient-400 hover:text-ancient-800"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div id="searchResultsList" class="flex-1 overflow-y-auto p-3 space-y-2"></div>
+            <div class="p-3 border-t border-ancient-100 text-center text-[10px] text-ancient-400 uppercase tracking-widest bg-white"><span id="resultCount">0</span> Records found</div>
+        </div>
+
+        <div id="mapContainer" class="absolute inset-0 z-0">
+            <div id="map" class="w-full h-full bg-[#EFEBE0]"></div>
+        </div>
+        <div id="mapToggleContainer" class="absolute bottom-8 left-8 z-[400] hidden">
+            <button onclick="toggleMapVisibility()" class="bg-white/90 backdrop-blur-md border border-ancient-200 text-ancient-800 px-5 py-2.5 rounded shadow-lg hover:bg-white text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+                <i class="fa-solid fa-map"></i> <span id="mapToggleText">Hide Map</span>
+            </button>
+        </div>
+
+        <div id="contentLayer" class="absolute inset-0 z-10 pointer-events-none flex flex-col">
+            <!-- Grid View: Wrapper passes events through so map is draggable. Cards trap events. -->
+            <div id="viewGrid" class="w-full h-full overflow-y-auto p-8 pt-28 hidden transition-colors duration-500 bg-transparent pointer-events-none">
+                <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-20 items-start" id="gridContainer"></div>
+            </div>
+            
+            <!-- Table View: Reconstructed layout per original -->
+            <div id="viewTable" class="w-full h-full overflow-y-auto bg-ancient-50 pointer-events-auto hidden flex-col">
+                <div class="w-full bg-white px-8 md:px-12 py-8 border-b border-ancient-200 flex justify-between items-center shrink-0 shadow-sm z-10">
+                    <h2 class="font-heading text-3xl text-ancient-900">Database Records</h2>
+                    <button onclick="downloadBackup()" class="text-xs font-bold uppercase tracking-widest bg-[#F9F7F2] hover:bg-[#EFEBE0] text-ancient-800 px-4 py-2.5 rounded border border-ancient-200 transition-colors shadow-sm">
+                        <i class="fa-solid fa-download mr-2"></i> JSON Backup
+                    </button>
+                </div>
+                <div class="flex-1 w-full max-w-[95vw] mx-auto p-8">
+                    <div class="border rounded border-ancient-200 shadow-sm bg-white table-wrapper overflow-x-auto">
+                        <table class="w-full text-left text-sm border-collapse min-w-[1500px]">
+                            <thead class="bg-ancient-50 text-ancient-800 font-heading border-b border-ancient-200">
+                                <tr>
+                                    <th class="p-4 border-r border-ancient-100 w-16">ID</th>
+                                    <th class="p-4 border-r border-ancient-100 w-48">Name / Variants</th>
+                                    <th class="p-4 border-r border-ancient-100">Type / Status</th>
+                                    <th class="p-4 border-r border-ancient-100">Dates / Freq</th>
+                                    <th class="p-4 border-r border-ancient-100">Locations / Bldgs</th>
+                                    <th class="p-4 border-r border-ancient-100">Rituals / Contests</th>
+                                    <th class="p-4 border-r border-ancient-100 w-48">Description</th>
+                                    <th class="p-4 border-r border-ancient-100">Bibliography</th>
+                                    <th class="p-4 text-right sticky right-0 bg-ancient-50 border-l border-ancient-200">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody" class="font-body text-ancient-700"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div id="modalOverlay" class="fixed inset-0 z-20 bg-ancient-900/60 backdrop-blur-sm hidden opacity-0 transition-all duration-500 pointer-events-auto cursor-pointer" onclick="closeDetailModal()"></div>
+        <div id="relatedCardsContainer" class="absolute top-24 bottom-4 left-4 w-[45%] z-30 hidden flex-col gap-4 overflow-y-auto pointer-events-none px-2 transition-all duration-500 transform -translate-x-10 opacity-0 pb-10"></div>
+        <div id="detailModal" class="absolute top-24 bottom-4 inset-x-4 z-30 pointer-events-none hidden flex justify-center items-center">
+            <div id="detailCard" class="bg-white pointer-events-auto shadow-2xl rounded flex flex-col overflow-hidden w-full max-w-5xl h-full border border-ancient-200 transition-all duration-300 transform scale-95 opacity-0">
+                <div class="px-10 py-6 border-b border-ancient-200 flex justify-between items-center bg-[#F9F7F2] shrink-0">
+                    <div id="detailHeaderBadges" class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-sm text-[10px] font-bold uppercase tracking-widest border border-ancient-300 text-ancient-600 bg-white shadow-sm">Type</span>
+                    </div>
+                    <div class="flex items-center gap-6 text-ancient-500">
+                         <button onclick="resizeModal('split')" class="hover:text-ancient-900 transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest" title="Half Screen View">
+                             <i class="fa-solid fa-table-columns text-lg"></i> <span>Split</span>
+                         </button>
+                         <button onclick="resizeModal('full')" class="hover:text-ancient-900 transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest" title="Full Screen View">
+                             <i class="fa-solid fa-expand text-lg"></i> <span>Full</span>
+                         </button>
+                         <div class="w-px h-6 bg-ancient-300 mx-2"></div>
+                         <button onclick="closeDetailModal()" class="hover:text-[#D9534F] transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
+                             <span>Close</span> <i class="fa-solid fa-times text-2xl"></i>
+                         </button>
+                    </div>
+                </div>
+                <div class="flex-1 overflow-y-auto p-8 md:p-12">
+                    <div class="max-w-4xl mx-auto space-y-10">
+                        
+                        <div class="text-center space-y-3 border-b border-ancient-100 pb-8">
+                            <h2 id="detailTitle" class="font-heading text-4xl md:text-5xl text-ancient-900"></h2>
+                            <p id="detailVariants" class="font-greek text-xl text-ancient-500"></p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                            
+                            <div class="space-y-8">
+                                <div id="block-time" class="hidden">
+                                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-ancient-400 mb-3 border-b border-ancient-100 pb-1">Chronology</h4>
+                                    <div class="space-y-2 mt-3 text-sm">
+                                        <div id="row-attested" class="hidden"><span class="text-[10px] font-bold tracking-widest text-ancient-500 uppercase mr-2">Attested:</span> <span id="detailTime" class="text-ancient-900 font-heading text-lg"></span></div>
+                                        <div id="row-dates" class="hidden"><span class="text-[10px] font-bold tracking-widest text-ancient-500 uppercase mr-2">Dates:</span> <span id="detailDates" class="text-ancient-800"></span></div>
+                                        <div id="row-freq" class="hidden"><span class="text-[10px] font-bold tracking-widest text-ancient-500 uppercase mr-2">Frequency:</span> <span id="detailFreq" class="text-ancient-800"></span></div>
+                                    </div>
+                                </div>
+                                
+                                <div id="block-geo" class="hidden">
+                                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-ancient-400 mb-3 border-b border-ancient-100 pb-1">Geography</h4>
+                                    <div class="space-y-3 mt-3 text-sm">
+                                        <div id="row-locations" class="hidden">
+                                            <span class="text-[10px] font-bold tracking-widest text-ancient-500 uppercase block mb-1">Locations:</span>
+                                            <div id="detailLocations" class="text-ancient-800 ml-1 border-l-2 border-ancient-200 pl-3"></div>
+                                        </div>
+                                        <div id="row-tm" class="hidden"><span class="text-[10px] font-bold tracking-widest text-ancient-500 uppercase mr-2">TM Geo:</span> <span id="detailTrismegistos"></span></div>
+                                        <div id="row-buildings" class="hidden"><span class="text-[10px] font-bold tracking-widest text-ancient-500 uppercase mr-2">Buildings:</span> <span id="detailBuildings" class="text-ancient-800"></span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-8">
+                                <div id="block-cult" class="hidden">
+                                    <h4 class="text-[10px] font-bold uppercase tracking-widest text-ancient-400 mb-3 border-b border-ancient-100 pb-1">Cultic Context</h4>
+                                    <div class="space-y-4 mt-3 text-sm">
+                                        <div id="row-deities" class="hidden">
+                                            <span class="text-[10px] font-bold tracking-widest text-ancient-500 uppercase block mb-2">Deities:</span>
+                                            <div id="detailDeities" class="flex flex-wrap gap-2"></div>
+                                        </div>
+                                        <div id="row-rituals" class="hidden"><span class="text-[10px] font-bold tracking-widest text-ancient-500 uppercase mr-2 block mb-1">Rituals:</span> <span id="detailRituals" class="text-ancient-800 block pl-3 border-l-2 border-ancient-200"></span></div>
+                                        <div id="row-contests" class="hidden"><span class="text-[10px] font-bold tracking-widest text-ancient-500 uppercase mr-2 block mb-1">Contests (Agones):</span> <span id="detailContests" class="text-ancient-800 block pl-3 border-l-2 border-ancient-200"></span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="block-desc" class="bg-ancient-50 p-8 rounded border border-ancient-100 hidden">
+                            <h4 class="text-[10px] font-bold uppercase tracking-widest text-ancient-400 mb-4">Description</h4>
+                            <p id="detailDesc" class="font-subheading text-xl text-ancient-800 leading-relaxed"></p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-ancient-100 pt-8">
+                            <div id="block-persons" class="hidden">
+                                <h4 class="text-[10px] font-bold uppercase tracking-widest text-ancient-400 mb-2">Prosopography</h4>
+                                <p id="detailPersons" class="text-sm text-ancient-700 leading-relaxed"></p>
+                            </div>
+                            <div id="block-biblio" class="hidden">
+                                <h4 class="text-[10px] font-bold uppercase tracking-widest text-ancient-400 mb-2">Bibliography</h4>
+                                <p id="detailBiblio" class="text-sm text-ancient-700 leading-relaxed"></p>
+                            </div>
+                            <div id="block-tags" class="col-span-1 md:col-span-2 hidden mt-2">
+                                <div id="detailTags" class="flex flex-wrap gap-2"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                </div>
+                <div id="detailAdminBar" class="hidden admin-only bg-ancient-100 py-2 px-6 flex justify-end border-t border-ancient-200">
+                    <button onclick="editCurrentRecord()" class="text-[10px] font-bold uppercase tracking-widest text-ancient-600 hover:text-ancient-900"><i class="fa-solid fa-pen mr-1"></i> Edit</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="aboutModal" class="fixed inset-0 z-[1000] bg-white hidden flex-col overflow-y-auto opacity-0 transition-opacity duration-300">
+        <div class="sticky top-0 w-full bg-white/90 backdrop-blur border-b border-ancient-100 p-6 flex justify-between items-center z-20">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-ancient-500">Project Overview</span>
+            <button onclick="closeAboutModal()" class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-ancient-900 hover:text-[#D9534F] transition-colors"><i class="fa-solid fa-arrow-left"></i> Back to Site</button>
+        </div>
+        <div class="max-w-4xl mx-auto w-full py-12 px-6">
+            <h1 class="font-heading text-5xl md:text-6xl text-ancient-900 mb-12 leading-tight">About the Project</h1>
+            <div class="font-body text-xl text-ancient-800 leading-relaxed space-y-8 max-w-3xl mx-auto">
+                <p class="font-subheading text-3xl text-ancient-600 italic border-l-4 border-ancient-300 pl-6 mb-10">Egypt during the Hellenistic and Roman periods presents an extraordinary potential to explore the intersection of macro-historical forces with everyday social and economic life.</p>
+                <p>[Insert paragraph 2 of your full project description here. Discuss the methodology, the geographical scope, and the specific types of festivals being analyzed.]</p>
+                <p>[Insert paragraph 3 regarding the digital humanities approach and how this database serves the wider academic community.]</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="articleModal" class="fixed inset-0 z-[1000] bg-white hidden flex-col overflow-y-auto opacity-0 transition-opacity duration-300">
+        <div class="sticky top-0 w-full bg-white/90 backdrop-blur border-b border-ancient-100 p-6 flex justify-between items-center z-20">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-ancient-500" id="articleDate"></span>
+            <button onclick="closeArticleModal()" class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-ancient-900 hover:text-[#D9534F] transition-colors"><i class="fa-solid fa-arrow-left"></i> Back to Site</button>
+        </div>
+        <div class="max-w-4xl mx-auto w-full py-12 px-6">
+            <h1 id="articleTitle" class="font-heading text-5xl md:text-6xl text-ancient-900 mb-8 leading-tight"></h1>
+            <div class="w-full aspect-[21/9] bg-ancient-100 mb-12 rounded overflow-hidden shadow-sm">
+                <img id="articleImage" src="" class="w-full h-full object-cover">
+            </div>
+            <div id="articleContent" class="font-body text-xl text-ancient-800 leading-relaxed space-y-6 max-w-3xl mx-auto"></div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="fixed inset-0 z-[1000] auth-overlay hidden flex items-center justify-center p-6 transition-opacity opacity-0">
+        <div class="bg-white max-w-sm w-full p-8 rounded shadow-2xl border border-ancient-200">
+            <h3 class="font-heading text-2xl mb-6 text-center text-ancient-900">Admin Login</h3>
+            <div class="space-y-4">
+                <input type="email" id="authEmail" placeholder="Email Address" class="w-full p-3 border border-ancient-200 rounded text-sm focus:outline-none focus:border-ancient-600">
+                <input type="password" id="authPass" placeholder="Password" class="w-full p-3 border border-ancient-200 rounded text-sm focus:outline-none focus:border-ancient-600">
+                <button onclick="handleLogin()" class="w-full bg-ancient-900 text-white py-3 rounded text-xs font-bold uppercase tracking-widest hover:bg-black transition-colors">Sign In</button>
+                <button onclick="toggleAuthModal()" class="w-full text-ancient-400 text-[10px] uppercase font-bold tracking-widest mt-2 hover:text-ancient-800">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="logoutModal" class="fixed inset-0 z-[1100] auth-overlay hidden flex items-center justify-center p-6 transition-opacity opacity-0">
+        <div class="bg-white max-w-sm w-full p-8 rounded shadow-2xl border border-ancient-200">
+            <h3 class="font-heading text-2xl mb-4 text-center text-ancient-900">Sign Out</h3>
+            <p class="font-body text-sm text-ancient-600 text-center mb-8">Are you sure you want to end your admin session?</p>
+            <div class="flex gap-4">
+                <button onclick="closeLogoutModal()" class="w-1/2 border border-ancient-200 text-ancient-600 py-3 rounded text-[10px] font-bold uppercase tracking-widest hover:bg-ancient-50 transition-colors">Cancel</button>
+                <button onclick="confirmLogout()" class="w-1/2 bg-[#D9534F] text-white py-3 rounded text-[10px] font-bold uppercase tracking-widest hover:bg-red-700 transition-colors shadow-sm">Log Out</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="aboutEditModal" class="fixed inset-0 z-[1050] bg-white hidden flex-col opacity-0 transition-opacity duration-300 overflow-hidden">
+        <div class="w-full bg-ancient-50 border-b border-ancient-200 p-6 flex justify-between items-center z-20 shrink-0 shadow-sm">
+            <span class="font-heading text-2xl text-ancient-900">Edit Project Overview</span>
+            <div class="flex items-center gap-4">
+                <button onclick="closeAboutEditModal()" class="text-[10px] font-bold uppercase tracking-widest text-ancient-500 hover:text-[#D9534F] transition-colors px-4 py-2"><i class="fa-solid fa-arrow-left mr-2"></i> Cancel / Back to Site</button>
+                <button onclick="saveAboutContent()" class="bg-[#3E3025] text-white px-8 py-2.5 rounded shadow-md text-[10px] font-bold uppercase tracking-widest hover:bg-black transition-colors">Save Changes</button>
+            </div>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto p-10 bg-white">
+            <div class="max-w-4xl mx-auto space-y-8">
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Section Title</label>
+                    <input type="text" id="aboutEditTitle" class="w-full border-b border-ancient-300 py-3 font-heading text-4xl focus:outline-none focus:border-ancient-600 bg-transparent text-ancient-900 placeholder-ancient-200" placeholder="About the project">
+                </div>
+                
+                <div>
+                    <div class="flex justify-between items-end mb-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-ancient-500">Main Content (HTML Supported)</label>
+                        
+                        <div class="flex gap-1 bg-ancient-50 p-1.5 rounded border border-ancient-200">
+                            <button onclick="insertFormatTag('bold')" class="w-8 h-8 flex items-center justify-center text-ancient-600 hover:bg-white hover:text-ancient-900 rounded transition-colors tooltip" title="Bold"><i class="fa-solid fa-bold"></i></button>
+                            <button onclick="insertFormatTag('italic')" class="w-8 h-8 flex items-center justify-center text-ancient-600 hover:bg-white hover:text-ancient-900 rounded transition-colors" title="Italic"><i class="fa-solid fa-italic"></i></button>
+                            <div class="w-px h-6 bg-ancient-200 mx-1 self-center"></div>
+                            <button onclick="insertFormatTag('h3')" class="w-8 h-8 flex items-center justify-center text-ancient-600 hover:bg-white hover:text-ancient-900 rounded transition-colors font-serif font-bold" title="Large Text (H3)">T</button>
+                            <button onclick="insertFormatTag('center')" class="w-8 h-8 flex items-center justify-center text-ancient-600 hover:bg-white hover:text-ancient-900 rounded transition-colors" title="Align Center"><i class="fa-solid fa-align-center"></i></button>
+                            <div class="w-px h-6 bg-ancient-200 mx-1 self-center"></div>
+                            <button onclick="insertFormatTag('image')" class="px-3 h-8 flex items-center justify-center text-ancient-600 bg-white border border-ancient-200 hover:border-ancient-400 hover:text-ancient-900 rounded transition-colors text-xs gap-2 shadow-sm" title="Embed Image Placeholder"><i class="fa-regular fa-image"></i> Add Image</button>
+                        </div>
+                    </div>
+                    <textarea id="aboutEditDesc" rows="20" class="w-full border border-ancient-200 rounded p-6 font-body text-lg leading-relaxed bg-white focus:outline-none focus:border-ancient-400 focus:ring-1 focus:ring-ancient-400 transition-all"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cmsModal" class="fixed inset-0 z-[1050] bg-white hidden flex-col opacity-0 transition-opacity duration-300 overflow-hidden">
+        <input type="hidden" id="cmsDocId">
+        <div class="w-full bg-ancient-50 border-b border-ancient-200 p-6 flex justify-between items-center z-20 shrink-0 shadow-sm">
+            <span class="font-heading text-2xl text-ancient-900" id="cmsTitle">Edit Content</span>
+            <div class="flex items-center gap-4">
+                <button onclick="closeCMSModal()" class="text-[10px] font-bold uppercase tracking-widest text-ancient-500 hover:text-[#D9534F] transition-colors px-4 py-2"><i class="fa-solid fa-arrow-left mr-2"></i> Cancel</button>
+                <button onclick="saveCMSContent()" class="bg-[#3E3025] text-white px-8 py-2.5 rounded shadow-md text-[10px] font-bold uppercase tracking-widest hover:bg-black transition-colors">Save Changes</button>
+            </div>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto p-10 bg-white">
+            <div class="max-w-4xl mx-auto space-y-8">
+                <div id="cmsTitleField">
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Title</label>
+                    <input type="text" id="cmsTitleInput" class="w-full border-b border-ancient-300 py-3 font-heading text-4xl focus:outline-none focus:border-ancient-600 bg-transparent text-ancient-900 placeholder-ancient-200">
+                </div>
+                
+                <div id="cmsImgField">
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Image URL</label>
+                    <input type="text" id="cmsImgUrl" class="w-full border-b border-ancient-300 py-3 font-body text-sm focus:outline-none focus:border-ancient-600 bg-transparent text-ancient-900 placeholder-ancient-200" placeholder="https://...">
+                </div>
+                
+                <div>
+                    <div class="flex justify-between items-end mb-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-ancient-500">Content / Description (HTML Supported)</label>
+                        
+                        <div class="flex gap-1 bg-ancient-50 p-1.5 rounded border border-ancient-200">
+                            <button onclick="insertCMSFormatTag('bold')" class="w-8 h-8 flex items-center justify-center text-ancient-600 hover:bg-white hover:text-ancient-900 rounded transition-colors tooltip" title="Bold"><i class="fa-solid fa-bold"></i></button>
+                            <button onclick="insertCMSFormatTag('italic')" class="w-8 h-8 flex items-center justify-center text-ancient-600 hover:bg-white hover:text-ancient-900 rounded transition-colors" title="Italic"><i class="fa-solid fa-italic"></i></button>
+                            <div class="w-px h-6 bg-ancient-200 mx-1 self-center"></div>
+                            <button onclick="insertCMSFormatTag('h3')" class="w-8 h-8 flex items-center justify-center text-ancient-600 hover:bg-white hover:text-ancient-900 rounded transition-colors font-serif font-bold" title="Large Text (H3)">T</button>
+                            <button onclick="insertCMSFormatTag('center')" class="w-8 h-8 flex items-center justify-center text-ancient-600 hover:bg-white hover:text-ancient-900 rounded transition-colors" title="Align Center"><i class="fa-solid fa-align-center"></i></button>
+                            <div class="w-px h-6 bg-ancient-200 mx-1 self-center"></div>
+                            <button onclick="insertCMSFormatTag('image')" class="px-3 h-8 flex items-center justify-center text-ancient-600 bg-white border border-ancient-200 hover:border-ancient-400 hover:text-ancient-900 rounded transition-colors text-xs gap-2 shadow-sm" title="Embed Image Placeholder"><i class="fa-regular fa-image"></i> Add Image</button>
+                        </div>
+                    </div>
+                    <textarea id="cmsDescInput" rows="15" class="w-full border border-ancient-200 rounded p-6 font-body text-lg leading-relaxed bg-white focus:outline-none focus:border-ancient-400 focus:ring-1 focus:ring-ancient-400 transition-all"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="blogEditModal" class="fixed inset-0 z-[1050] bg-white hidden flex-col opacity-0 transition-opacity duration-300 overflow-hidden">
+        <input type="hidden" id="blogEditId">
+        <div class="w-full bg-ancient-50 border-b border-ancient-200 p-6 flex justify-between items-center z-20 shrink-0 shadow-sm">
+            <span class="font-heading text-2xl text-ancient-900" id="blogEditHeader">Edit Blog Post</span>
+            <div class="flex items-center gap-4">
+                <button type="button" onclick="deleteBlogPost()" id="btnDeleteBlog" class="hidden text-[10px] font-bold uppercase tracking-widest text-[#D9534F] hover:bg-red-50 border border-transparent hover:border-red-200 transition-colors px-4 py-2 rounded">Delete Post</button>
+                <button onclick="closeBlogEditModal()" class="text-[10px] font-bold uppercase tracking-widest text-ancient-500 hover:text-[#D9534F] transition-colors px-4 py-2"><i class="fa-solid fa-arrow-left mr-2"></i> Cancel</button>
+                <button onclick="saveBlogContent()" class="bg-[#3E3025] text-white px-8 py-2.5 rounded shadow-md text-[10px] font-bold uppercase tracking-widest hover:bg-black transition-colors">Save Post</button>
+            </div>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto p-10 bg-white">
+            <div class="max-w-4xl mx-auto space-y-8">
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Post Title</label>
+                    <input type="text" id="blogEditTitle" class="w-full border-b border-ancient-300 py-3 font-heading text-4xl focus:outline-none focus:border-ancient-600 bg-transparent text-ancient-900 placeholder-ancient-200" placeholder="New Post Title">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Custom URL Slug</label>
+                    <input type="text" id="blogEditSlug" class="w-full border-b border-ancient-300 py-3 font-mono text-sm focus:outline-none focus:border-ancient-600 bg-transparent text-ancient-900 placeholder-ancient-200" placeholder="e.g., discovering-new-papyri">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Cover Image URL</label>
+                    <input type="text" id="blogEditImgUrl" class="w-full border-b border-ancient-300 py-3 font-body text-sm focus:outline-none focus:border-ancient-600 bg-transparent text-ancient-900 placeholder-ancient-200" placeholder="https://example.com/image.jpg">
+                </div>
+                
+                <div>
+                    <div class="flex justify-between items-end mb-2">
+                        <label class="block text-[10px] font-bold uppercase tracking-widest text-ancient-500">Post Content (HTML Supported)</label>
+                        
+                        <div class="flex gap-1 bg-ancient-50 p-1.5 rounded border border-ancient-200">
+                            <button onclick="insertBlogFormatTag('bold')" class="w-8 h-8 flex items-center justify-center text-ancient-600 hover:bg-white hover:text-ancient-900 rounded transition-colors tooltip" title="Bold"><i class="fa-solid fa-bold"></i></button>
+                            <button onclick="insertBlogFormatTag('italic')" class="w-8 h-8 flex items-center justify-center text-ancient-600 hover:bg-white hover:text-ancient-900 rounded transition-colors" title="Italic"><i class="fa-solid fa-italic"></i></button>
+                            <div class="w-px h-6 bg-ancient-200 mx-1 self-center"></div>
+                            <button onclick="insertBlogFormatTag('h3')" class="w-8 h-8 flex items-center justify-center text-ancient-600 hover:bg-white hover:text-ancient-900 rounded transition-colors font-serif font-bold" title="Large Text (H3)">T</button>
+                            <button onclick="insertBlogFormatTag('center')" class="w-8 h-8 flex items-center justify-center text-ancient-600 hover:bg-white hover:text-ancient-900 rounded transition-colors" title="Align Center"><i class="fa-solid fa-align-center"></i></button>
+                            <div class="w-px h-6 bg-ancient-200 mx-1 self-center"></div>
+                            <button onclick="insertBlogFormatTag('image')" class="px-3 h-8 flex items-center justify-center text-ancient-600 bg-white border border-ancient-200 hover:border-ancient-400 hover:text-ancient-900 rounded transition-colors text-xs gap-2 shadow-sm" title="Embed Image Placeholder"><i class="fa-regular fa-image"></i> Add Image</button>
+                        </div>
+                    </div>
+                    <textarea id="blogEditDesc" rows="15" class="w-full border border-ancient-200 rounded p-6 font-body text-lg leading-relaxed bg-white focus:outline-none focus:border-ancient-400 focus:ring-1 focus:ring-ancient-400 transition-all"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DB Record Editor Modal Updated Layout -->
+    <div id="editModal" class="fixed inset-0 z-[1000] auth-overlay hidden flex justify-center items-center p-4">
+        <div class="bg-white w-full max-w-5xl h-[95vh] rounded shadow-2xl flex flex-col overflow-hidden">
+            <div class="px-10 py-6 border-b border-ancient-200 flex justify-between items-center bg-[#F9F7F2] shrink-0">
+                <h2 class="font-heading text-3xl text-ancient-900" id="modalTitle">New Entry</h2>
+                <button onclick="closeEditModal()" class="text-ancient-400 hover:text-ancient-900 transition-colors"><i class="fa-solid fa-times text-2xl"></i></button>
+            </div>
+            
+            <form id="editForm" onsubmit="saveRecord(event)" class="flex-1 overflow-y-auto p-10 space-y-10 bg-white">
+                
+                <input type="hidden" id="inpId">
+
+                <div class="mb-8 p-4 bg-ancient-50 border border-ancient-200 rounded flex gap-6">
+                    <div class="flex-1">
+                        <label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Record ID (Immutable)</label>
+                        <div id="displayId" class="font-mono text-sm text-ancient-400 py-2">Auto-generated on save</div>
+                    </div>
+                    <div class="flex-1">
+                        <label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Custom URL Slug</label>
+                        <input type="text" id="inpSlug" placeholder="e.g., ptolemaia-alexandria" class="w-full border-b border-ancient-300 py-2 font-mono text-sm focus:outline-none focus:border-ancient-600 bg-transparent text-ancient-900 transition-colors">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Name (English)</label>
+                        <input type="text" id="inpName" required class="w-full border-b border-ancient-300 py-3 font-heading text-2xl focus:outline-none focus:border-ancient-600 bg-transparent text-ancient-900 placeholder-ancient-200 transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Variants (Greek/Local)</label>
+                        <input type="text" id="inpVariants" class="w-full border-b border-ancient-300 py-3 font-greek text-2xl focus:outline-none focus:border-ancient-600 bg-transparent text-ancient-700 placeholder-ancient-200 transition-colors">
+                    </div>
+                </div>
+
+                <div class="bg-[#F9F7F2] p-8 rounded border border-ancient-200 shadow-sm">
+                    <div class="flex justify-between items-center mb-6">
+                        <label class="text-[11px] font-bold uppercase tracking-widest text-ancient-600">Locations</label>
+                        <div class="flex gap-4 items-center">
+                            <div class="flex items-center border border-ancient-300 bg-white rounded overflow-hidden shadow-sm">
+                                <span class="bg-ancient-100 text-[10px] uppercase font-bold tracking-widest px-3 py-2 border-r border-ancient-300 text-ancient-600">TM Geo</span>
+                                <input type="text" id="inpTrismegistos" class="w-24 px-3 py-2 text-sm focus:outline-none bg-transparent">
+                            </div>
+                            <button type="button" onclick="addLocationInput()" class="text-[10px] font-bold uppercase tracking-widest bg-white border border-ancient-300 text-ancient-800 px-4 py-2.5 rounded hover:bg-ancient-50 transition-colors shadow-sm">Add Location</button>
+                        </div>
+                    </div>
+                    <div id="locationList" class="space-y-3"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div><label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Type</label><input id="inpType" class="w-full border border-ancient-200 rounded p-3 text-sm bg-white focus:outline-none focus:border-ancient-400"></div>
+                    <div><label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Subtype</label><input id="inpSubtype" class="w-full border border-ancient-200 rounded p-3 text-sm bg-white focus:outline-none focus:border-ancient-400"></div>
+                    <div><label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Status</label><input id="inpStatus" class="w-full border border-ancient-200 rounded p-3 text-sm bg-white focus:outline-none focus:border-ancient-400"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div><label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Dates of Celebration</label><input id="inpDates" placeholder="e.g., 4 Epagomene" class="w-full border border-ancient-200 rounded p-3 text-sm bg-white focus:outline-none focus:border-ancient-400"></div>
+                    <div><label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Duration (Days)</label><input type="number" id="inpDur" class="w-full border border-ancient-200 rounded p-3 text-sm bg-white focus:outline-none focus:border-ancient-400"></div>
+                    <div><label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Attested Since</label><input id="inpAttestedSince" class="w-full border border-ancient-200 rounded p-3 text-sm bg-white focus:outline-none focus:border-ancient-400"></div>
+                    <div><label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Attested Until</label><input id="inpAttestedUntil" class="w-full border border-ancient-200 rounded p-3 text-sm bg-white focus:outline-none focus:border-ancient-400"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div><label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Frequency</label><input id="inpFreq" class="w-full border border-ancient-200 rounded p-3 text-sm bg-white focus:outline-none focus:border-ancient-400"></div>
+                    <div><label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Contests (Agones)</label><input id="inpContests" placeholder="e.g., athletic, musical" class="w-full border border-ancient-200 rounded p-3 text-sm bg-white focus:outline-none focus:border-ancient-400"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div><label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Deities</label><input id="inpDeities" placeholder="Comma separated" class="w-full border border-ancient-200 rounded p-3 text-sm bg-white focus:outline-none focus:border-ancient-400"></div>
+                    <div><label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Rituals</label><input id="inpRituals" placeholder="e.g., sacrifices, processions" class="w-full border border-ancient-200 rounded p-3 text-sm bg-white focus:outline-none focus:border-ancient-400"></div>
+                    <div><label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Associated Buildings</label><input id="inpBuildings" placeholder="e.g., Temple of Isis" class="w-full border border-ancient-200 rounded p-3 text-sm bg-white focus:outline-none focus:border-ancient-400"></div>
+                </div>
+
+                <div><label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Tags</label><input id="inpTags" placeholder="Comma separated" class="w-full border border-ancient-200 rounded p-3 text-sm bg-white focus:outline-none focus:border-ancient-400"></div>
+
+                <div><label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Description</label><textarea id="inpDesc" rows="4" class="w-full border border-ancient-200 rounded p-4 text-sm bg-white focus:outline-none focus:border-ancient-400 font-subheading text-xl leading-relaxed"></textarea></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div><label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Person Links</label><textarea id="inpPersons" rows="2" class="w-full border border-ancient-200 rounded p-3 text-sm bg-white focus:outline-none focus:border-ancient-400"></textarea></div>
+                    <div><label class="block text-[11px] font-bold uppercase tracking-widest text-ancient-500 mb-2">Bibliography</label><textarea id="inpBiblio" rows="2" class="w-full border border-ancient-200 rounded p-3 text-sm bg-white focus:outline-none focus:border-ancient-400"></textarea></div>
+                </div>
+            </form>
+            
+            <div class="p-6 border-t border-ancient-200 bg-[#F9F7F2] flex justify-between items-center shrink-0">
+                <button type="button" onclick="deleteRecord(document.getElementById('inpId').value)" class="text-[#D9534F] hover:bg-white font-bold text-[11px] tracking-widest uppercase px-4 py-2 border border-transparent hover:border-red-200 rounded transition-colors">Delete Entry</button>
+                <div class="flex gap-4 items-center">
+                    <button type="button" onclick="closeEditModal()" class="px-6 py-3 font-bold text-[11px] tracking-widest uppercase text-ancient-600 hover:text-ancient-900 transition-colors">Cancel</button>
+                    <button type="button" onclick="document.getElementById('editForm').dispatchEvent(new Event('submit'))" class="px-10 py-3 bg-[#3E3025] text-white rounded shadow-md font-bold text-[11px] tracking-widest uppercase hover:bg-black transition-colors">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        // --- PASTE YOUR FIREBASE CONFIG HERE ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyCRI772ToQgr_Z3yYs9RBku4ChhRutDS6U",
+            authDomain: "festivals-in-roman-egypt.firebaseapp.com",
+            projectId: "festivals-in-roman-egypt",
+            storageBucket: "festivals-in-roman-egypt.firebasestorage.app",
+            messagingSenderId: "666187351125",
+            appId: "1:666187351125:web:e871695a3df5303e7e00dc"
+        };
+
+        let app, db, auth;
+
+        window.festivals = [
+            { id: "mock_1", name: "Kapitolia", variants: "ἀγὼν Καπετωλιακός", type: "agon", locations: [{ name: "Oxyrhynchus", lat: 28.536, lng: 30.788 }], trismegistos: "1524", attestedSince: "1st c. AD", deities: ["Jupiter"] }
+        ];
+        window.siteContent = {};
+        window.blogPosts = [];
+        window.isAdmin = false;
+        window.map = null;
+        window.markers = [];
+        window.isMapVisible = true;
+        window.isFestivalsLoaded = false;
+        window.isBlogLoaded = false;
+        
+        window.generateSlug = (text) => {
+            return text.toString().toLowerCase().trim()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[\s\W-]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+        };
+
+        window.isFestivalsLoaded = false;
+window.isBlogLoaded = false;
+
+window.handleRouting = () => {
+    const hash = window.location.hash || '#/';
+    const parts = hash.replace('#/', '').split('/');
+    const route = parts[0] || 'home';
+    const slugOrId = parts[1];
+
+    // Handle Closing Modals safely via routing
+    if (document.getElementById('detailModal').classList.contains('hidden') === false && route !== 'festival') {
+        window.executeCloseDetailModal();
+    }
+    if (document.getElementById('articleModal').classList.contains('hidden') === false && route !== 'blog') {
+        window.executeCloseArticleModal();
+    }
+
+    // Route Switching
+    if (route === 'database') {
+        window.switchMode('database');
+    } else if (route === 'festival' && slugOrId) {
+        window.switchMode('database');
+        
+        // Mitigation for the data race-condition:
+        if (window.isFestivalsLoaded) {
+            const f = window.festivals.find(x => x.slug === slugOrId || x.id === slugOrId);
+            if (f) window.openDetailModal(f.id); // Re-use existing modal logic with reliable ID
+        } else {
+            // Wait for Firebase to push the first snapshot
+            const checkData = setInterval(() => {
+                if (window.isFestivalsLoaded) {
+                    clearInterval(checkData);
+                    const f = window.festivals.find(x => x.slug === slugOrId || x.id === slugOrId);
+                    if (f) window.openDetailModal(f.id);
+                }
+            }, 100);
+        }
+    } else if (route === 'blog' && slugOrId) {
+        window.handleRouting();
+        if (window.isBlogLoaded) {
+            const b = window.blogPosts.find(x => x.slug === slugOrId || x.id === slugOrId);
+            if (b) window.openArticleModal(b.id);
+        } else {
+             const checkData = setInterval(() => {
+                if (window.isBlogLoaded) {
+                    clearInterval(checkData);
+                    const b = window.blogPosts.find(x => x.slug === slugOrId || x.id === slugOrId);
+                    if (b) window.openArticleModal(b.id);
+                }
+            }, 100);
+        }
+    } else {
+        // Fallback to landing page and anchor scroll
+        window.switchMode('landing');
+        if (['home', 'project', 'team'].includes(route)) {
+            const target = document.getElementById(route);
+            if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 100);
+        }
+    }
+};
+
+// Bind the router to browser history events
+window.addEventListener('hashchange', window.handleRouting);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            window.initScrollObserver();
+            window.setupSearchListeners();
+            
+            if(firebaseConfig.apiKey !== "") {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                initFirebaseAuth();
+                initFirestoreSync();
+            } else {
+                window.renderSiteData();
+            }
+            window.switchMode('landing');
+        });
+
+        // 1. Add this variable to track the currently viewed modal ID
+        window.currentRecordId = null;
+
+        // 2. Fix the missing Edit function (Task 2)
+        window.editCurrentRecord = () => {
+            if (window.currentRecordId) {
+                window.closeDetailModal();
+                window.openEditModal(window.currentRecordId);
+            }
+        };
+
+        // --- FIREBASE LOGIC ---
+        function initFirebaseAuth() {
+            onAuthStateChanged(auth, (user) => { window.isAdmin = !!user; window.applyAdminUI(); });
+        }
+        function initFirestoreSync() {
+            onSnapshot(collection(db, "festivals"), snap => { 
+            window.festivals = snap.docs.map(d => ({id: d.id, ...d.data()})); 
+            window.isFestivalsLoaded = true;
+            window.renderAll(); 
+            window.handleRouting(); // Trigger route processing once data arrives
+            });
+            onSnapshot(collection(db, "site_content"), snap => { 
+            snap.forEach(d => window.siteContent[d.id] = d.data()); 
+            window.renderSiteData(); 
+            });
+            onSnapshot(collection(db, "blog_posts"), snap => { 
+            window.blogPosts = snap.docs.map(d => ({id: d.id, ...d.data()})); 
+            window.isBlogLoaded = true;
+            window.renderSiteData(); 
+            window.handleRouting(); // Trigger route processing once data arrives
+            });
+        }
+
+        window.handleLogin = async () => {
+            const email = document.getElementById('authEmail').value;
+            const pass = document.getElementById('authPass').value;
+            if(auth) {
+                try { await signInWithEmailAndPassword(auth, email, pass); document.getElementById('loginModal').classList.add('hidden', 'opacity-0'); } 
+                catch (err) { alert("Login Error: " + err.message); }
+            } else {
+                if(pass === 'admin') { window.isAdmin = true; window.applyAdminUI(); document.getElementById('loginModal').classList.add('hidden', 'opacity-0'); }
+            }
+        };
+
+        window.toggleAuthModal = () => {
+            if (window.isAdmin) { 
+                // Show our custom modal instead of system confirm()
+                const m = document.getElementById('logoutModal');
+                m.classList.remove('hidden');
+                setTimeout(() => m.classList.remove('opacity-0'), 10);
+            } else { 
+                const m = document.getElementById('loginModal'); 
+                m.classList.toggle('hidden'); 
+                setTimeout(() => m.classList.toggle('opacity-0'), 10); 
+            }
+        };
+
+        window.closeLogoutModal = () => {
+            const m = document.getElementById('logoutModal');
+            m.classList.add('opacity-0');
+            setTimeout(() => m.classList.add('hidden'), 300);
+        };
+
+        window.confirmLogout = () => {
+            if(auth) signOut(auth); 
+            else { window.isAdmin = false; window.applyAdminUI(); }
+            window.closeLogoutModal();
+        };
+
+        window.applyAdminUI = () => {
+            document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !window.isAdmin));
+            document.querySelectorAll('.admin-edit-btn').forEach(el => el.classList.toggle('is-admin', window.isAdmin));
+            document.getElementById('btnAuth').classList.toggle('text-ancient-800', window.isAdmin);
+            document.getElementById('btnViewTable').classList.toggle('hidden', !window.isAdmin);
+            if (!window.isAdmin && !document.getElementById('viewTable').classList.contains('hidden')) window.switchDbView('grid');
+        }
+
+        // --- SITE CONTENT (CMS) ---
+        window.renderSiteData = () => {
+            const fallbackFeat = { title: "Add Featured Object", desc: "Log in to add a featured object.", url: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Papyrus_Oxyrhynchus_12.jpg/800px-Papyrus_Oxyrhynchus_12.jpg" };
+            const fallbackNews = { title: "Add Project News", url: "" };
+            
+            const feat = window.siteContent.featured || fallbackFeat;
+            document.getElementById('feat-title').innerText = feat.title;
+            document.getElementById('feat-desc').innerText = feat.desc || '';
+            if(feat.url) document.getElementById('feat-bg').style.backgroundImage = `url('${feat.url}')`;
+
+            const news = window.siteContent.news || fallbackNews;
+            document.getElementById('news-title').innerText = news.title;
+
+            // Bind News 'Read Post' to the latest blog post if available
+            const newsBtn = document.getElementById('news-link');
+            if (window.blogPosts && window.blogPosts.length > 0) {
+                const latestPostId = window.blogPosts[0].id;
+                newsBtn.onclick = (e) => { e.preventDefault(); openArticleModal(latestPostId); };
+                newsBtn.href = "#";
+            }
+
+        // Render About Section
+        const aboutData = window.siteContent.about || { 
+                title: "About the <br>project", 
+                desc: "Egypt during the Hellenistic and Roman periods presents an extraordinary potential to explore the intersection of macro-historical forces with everyday social and economic life." 
+            };
+            
+            // Landing page preview
+            const previewTitle = document.getElementById('about-preview-title');
+            const previewDesc = document.getElementById('about-preview-desc');
+            if(previewTitle) previewTitle.innerHTML = aboutData.title;
+            if(previewDesc) previewDesc.innerHTML = aboutData.desc;
+
+            // Full Reading Modal injection
+            const fullModalBody = document.querySelector('#aboutModal .max-w-4xl.mx-auto');
+            if (fullModalBody) {
+                fullModalBody.innerHTML = `
+                    <h1 class="font-heading text-5xl md:text-6xl text-ancient-900 mb-12 leading-tight">${aboutData.title.replace('<br>', ' ')}</h1>
+                    <div class="font-body text-xl text-ancient-800 leading-relaxed space-y-8 max-w-3xl mx-auto">${aboutData.desc}</div>
+                `;
+            }
+            
+            // Dynamic News Image parsing: Use newest Blog image first, else fallback CMS image
+            if (window.blogPosts && window.blogPosts.length > 0 && window.blogPosts[0].url) {
+                document.getElementById('news-img').src = window.blogPosts[0].url;
+            } else if (news.url) {
+                document.getElementById('news-img').src = news.url;
+            }
+
+            // Render PI / Team Section from Firebase
+            const piData = window.siteContent.pi || { 
+                title: "Dr. Elena Chepel", 
+                desc: "<p>Dr. Elena Chepel leads the <span class=\"italic font-subheading text-lg\">Festivals and Society in Ptolemaic and Roman Egypt</span> project.</p>",
+                url: "https://altegeschichte.univie.ac.at/fileadmin/_processed_/csm_Chepel2024_547e415597.jpg"
+            };
+
+            const piNameEl = document.getElementById('pi-name');
+            const piImgEl = document.getElementById('pi-img');
+            const teamContainer = document.getElementById('team-desc');
+
+            if (piNameEl) piNameEl.innerHTML = piData.title;
+            if (piImgEl && piData.url) piImgEl.src = piData.url;
+            if (teamContainer) teamContainer.innerHTML = piData.desc;
+
+            const blogCont = document.getElementById('blogContainer');
+            if(window.blogPosts.length === 0) blogCont.innerHTML = "<p class='text-ancient-400 italic col-span-full'>No blog posts yet.</p>";
+            else blogCont.innerHTML = window.blogPosts.map(b => `
+                <article onclick="window.location.hash = '#/blog/${b.slug || b.id}'" class="group bg-white border border-ancient-100 rounded shadow hover:shadow-xl transition-all duration-300 relative overflow-hidden cursor-pointer">
+                    <button onclick="event.stopPropagation(); openBlogEditModal('${b.id}')" class="admin-edit-btn is-admin bg-white/80 hover:bg-white text-ancient-900 p-2 rounded backdrop-blur z-20"><i class="fa-solid fa-pen"></i></button>
+                    <div class="w-full aspect-[4/3] bg-ancient-200 overflow-hidden relative">
+                        <img src="${b.url || ''}" class="absolute inset-0 w-full h-full object-cover filter sepia-[0.4] group-hover:sepia-0 group-hover:scale-105 transition-all duration-700 ease-out">
+                    </div>
+                    <div class="p-8 relative bg-white">
+                        <h3 class="font-heading text-3xl mb-4 group-hover:text-ancient-600 transition-colors">${b.title}</h3>
+                        <p class="font-body text-ancient-600 line-clamp-3">${b.content}</p>
+                    </div>
+                </article>
+            `).join('');
+            window.applyAdminUI();
+
+        }
+
+        window.openCMSModal = (docId) => {
+            const data = window.siteContent[docId] || {};
+            document.getElementById('cmsDocId').value = docId;
+            document.getElementById('cmsTitle').innerText = 'Edit ' + docId.replace('_',' ');
+            
+            // Allow Title and Image fields to show for the PI so you can update the portrait and name
+            document.getElementById('cmsTitleField').style.display = 'block';
+            document.getElementById('cmsImgField').style.display = 'block';
+            
+            document.getElementById('cmsTitleInput').value = data.title || '';
+            document.getElementById('cmsImgUrl').value = data.url || '';
+            document.getElementById('cmsDescInput').value = data.desc || '';
+            
+            const m = document.getElementById('cmsModal');
+            m.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Lock background scrolling
+            setTimeout(() => m.classList.remove('opacity-0'), 10);
+        }
+
+        window.closeCMSModal = () => {
+            const m = document.getElementById('cmsModal');
+            m.classList.add('opacity-0');
+            document.body.style.overflow = ''; // Restore background scrolling
+            setTimeout(() => m.classList.add('hidden'), 300);
+        }
+
+        // Utility function to strip HTML tags from a string
+        const stripHtml = (html) => {
+           let doc = new DOMParser().parseFromString(html, 'text/html');
+           return doc.body.textContent || "";
+        };
+
+        // --- ABOUT & ARTICLE MODALS ---
+        window.openAboutModal = () => {
+            const m = document.getElementById('aboutModal');
+            m.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Lock background scrolling
+            setTimeout(() => m.classList.remove('opacity-0'), 10);
+        }
+        window.closeAboutModal = () => {
+            const m = document.getElementById('aboutModal');
+            m.classList.add('opacity-0');
+            document.body.style.overflow = ''; // Restore background scrolling
+            setTimeout(() => m.classList.add('hidden'), 300);
+        }
+
+        window.openArticleModal = (postId) => {
+            const post = window.blogPosts.find(p => p.id === postId);
+            if(!post) return;
+            
+            document.getElementById('articleTitle').innerText = post.title;
+            document.getElementById('articleDate').innerText = post.date || new Date().toLocaleDateString();
+            
+            // Fix: Use innerHTML to render HTML formatting and images
+            document.getElementById('articleContent').innerHTML = post.content; 
+            
+            const img = document.getElementById('articleImage');
+            if(post.url) { img.src = post.url; img.parentElement.style.display = 'block'; } 
+            else { img.parentElement.style.display = 'none'; }
+            
+            const m = document.getElementById('articleModal');
+            m.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; 
+            setTimeout(() => m.classList.remove('opacity-0'), 10);
+        }
+
+        window.executeCloseArticleModal = () => {
+            const m = document.getElementById('articleModal');
+            m.classList.add('opacity-0');
+            document.body.style.overflow = ''; 
+            setTimeout(() => m.classList.add('hidden'), 300);
+        };
+
+        window.closeArticleModal = () => {
+            window.location.hash = '#/blog';
+        };
+
+        window.saveCMSContent = async () => {
+            const docId = document.getElementById('cmsDocId').value;
+            const payload = { title: document.getElementById('cmsTitleInput').value, url: document.getElementById('cmsImgUrl').value, desc: document.getElementById('cmsDescInput').value };
+            if(db) {
+                if(docId.startsWith('blog_')) {
+                    const id = docId === 'blog_new' ? Date.now().toString() : docId.replace('blog_','');
+                    await setDoc(doc(db, "blog_posts", id), { ...payload, content: payload.desc, date: new Date().toLocaleDateString() });
+                } else await setDoc(doc(db, "site_content", docId), payload);
+            } else { window.siteContent[docId] = payload; window.renderSiteData(); }
+            window.closeCMSModal();
+        }
+
+        window.openFeaturedModal = () => {
+            // Pull data from CMS or use fallbacks
+            const feat = window.siteContent?.featured || { 
+                title: document.getElementById('feat-title').innerText, 
+                desc: document.getElementById('feat-desc').innerText, 
+                url: document.getElementById('feat-bg').style.backgroundImage.slice(5, -2) // Extracts URL
+            };
+            
+            // Populate the article modal framework
+            document.getElementById('articleTitle').innerText = feat.title;
+            document.getElementById('articleDate').innerText = "Featured Object";
+            
+            // Render the description. Wrap in <p> tag to match blog formatting.
+            document.getElementById('articleContent').innerHTML = `<p>${feat.desc || ''}</p>`; 
+            
+            const img = document.getElementById('articleImage');
+            if(feat.url) { 
+                img.src = feat.url; 
+                img.parentElement.style.display = 'block'; 
+            } else { 
+                img.parentElement.style.display = 'none'; 
+            }
+            
+            // Trigger the modal
+            const m = document.getElementById('articleModal');
+            m.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; 
+            setTimeout(() => m.classList.remove('opacity-0'), 10);
+        };
+
+    // --- BLOG EDITOR LOGIC ---
+        window.openBlogEditModal = (id = null) => {
+            const isNew = !id;
+            document.getElementById('blogEditId').value = isNew ? '' : id;
+            document.getElementById('blogEditHeader').innerText = isNew ? 'New Blog Post' : 'Edit Blog Post';
+            
+            const btnDelete = document.getElementById('btnDeleteBlog');
+            if(isNew) {
+                btnDelete.classList.add('hidden');
+                document.getElementById('blogEditTitle').value = '';
+                document.getElementById('blogEditSlug').value = ''; // Added
+                document.getElementById('blogEditImgUrl').value = '';
+                document.getElementById('blogEditDesc').value = '';
+            } else {
+                btnDelete.classList.remove('hidden');
+                const post = window.blogPosts.find(p => p.id === id) || {};
+                document.getElementById('blogEditTitle').value = post.title || '';
+                document.getElementById('blogEditSlug').value = post.slug || ''; // Added
+                document.getElementById('blogEditImgUrl').value = post.url || '';
+                document.getElementById('blogEditDesc').value = post.content || '';
+            }
+            
+            const m = document.getElementById('blogEditModal');
+            m.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; 
+            setTimeout(() => m.classList.remove('opacity-0'), 10);
+        };
+
+        window.closeBlogEditModal = () => {
+            const m = document.getElementById('blogEditModal');
+            m.classList.add('opacity-0');
+            document.body.style.overflow = '';
+            setTimeout(() => m.classList.add('hidden'), 300);
+        }
+
+        window.insertBlogFormatTag = (tagType) => {
+            const textarea = document.getElementById('blogEditDesc');
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const text = textarea.value;
+            const selection = text.substring(start, end);
+            let injection = '';
+
+            switch(tagType) {
+                case 'bold': injection = `<b>${selection || 'bold text'}</b>`; break;
+                case 'italic': injection = `<i>${selection || 'italic text'}</i>`; break;
+                case 'h3': injection = `<h3 class="font-heading text-3xl text-ancient-900 mt-6 mb-3">${selection || 'Heading'}</h3>`; break;
+                case 'center': injection = `<div class="text-center">${selection || 'centered text'}</div>`; break;
+                case 'image': injection = `\n<img src="PASTE_IMAGE_URL_HERE" class="w-full md:w-3/4 mx-auto my-8 rounded shadow-sm border border-ancient-100" alt="Embedded Post Image">\n`; break;
+            }
+
+            textarea.value = text.substring(0, start) + injection + text.substring(end);
+            textarea.focus();
+            textarea.selectionStart = start + injection.length;
+            textarea.selectionEnd = start + injection.length;
+        }
+
+        window.insertCMSFormatTag = (tagType) => {
+            const textarea = document.getElementById('cmsDescInput');
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const text = textarea.value;
+            const selection = text.substring(start, end);
+            let injection = '';
+
+            switch(tagType) {
+                case 'bold': injection = `<b>${selection || 'bold text'}</b>`; break;
+                case 'italic': injection = `<i>${selection || 'italic text'}</i>`; break;
+                case 'h3': injection = `<h3 class="font-heading text-3xl text-ancient-900 mt-6 mb-3">${selection || 'Heading'}</h3>`; break;
+                case 'center': injection = `<div class="text-center">${selection || 'centered text'}</div>`; break;
+                case 'image': injection = `\n<img src="PASTE_IMAGE_URL_HERE" class="w-full md:w-3/4 mx-auto my-8 rounded shadow-sm border border-ancient-100" alt="Embedded Image">\n`; break;
+            }
+
+            textarea.value = text.substring(0, start) + injection + text.substring(end);
+            textarea.focus();
+            textarea.selectionStart = start + injection.length;
+            textarea.selectionEnd = start + injection.length;
+        };
+
+        window.saveBlogContent = async () => {
+            const idVal = document.getElementById('blogEditId').value;
+            const titleVal = document.getElementById('blogEditTitle').value;
+            const slugVal = document.getElementById('blogEditSlug').value.trim() || window.generateSlug(titleVal); // Added
+
+            const payload = {
+                title: titleVal,
+                slug: slugVal, // Added
+                url: document.getElementById('blogEditImgUrl').value,
+                content: document.getElementById('blogEditDesc').value,
+                date: new Date().toLocaleDateString()
+            };
+            
+            if(db) {
+                const docId = idVal ? idVal : Date.now().toString();
+                await setDoc(doc(db, "blog_posts", docId), payload);
+            } else {
+                if(idVal) {
+                    const idx = window.blogPosts.findIndex(p => p.id === idVal);
+                    if(idx > -1) window.blogPosts[idx] = { id: idVal, ...payload };
+                } else {
+                    window.blogPosts.unshift({ id: 'mock_blog_' + Date.now(), ...payload });
+                }
+                window.renderSiteData();
+            }
+            window.closeBlogEditModal();
+        };
+
+        window.deleteBlogPost = async () => {
+            const idVal = document.getElementById('blogEditId').value;
+            if(!idVal) return;
+            if(confirm("Permanently delete this post?")) {
+                if(db) {
+                    await deleteDoc(doc(db, "blog_posts", idVal));
+                } else {
+                    window.blogPosts = window.blogPosts.filter(p => p.id !== idVal);
+                    window.renderSiteData();
+                }
+                window.closeBlogEditModal();
+            }
+        }
+
+    // --- ABOUT PROJECT EDITOR LOGIC ---
+    window.openAboutEditModal = () => {
+            const data = window.siteContent['about'] || {};
+            document.getElementById('aboutEditTitle').value = data.title || 'About the project';
+            document.getElementById('aboutEditDesc').value = data.desc || 'Egypt during the Hellenistic and Roman periods presents an extraordinary potential to explore the intersection of macro-historical forces with everyday social and economic life.';
+            
+            const m = document.getElementById('aboutEditModal');
+            m.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; 
+            setTimeout(() => m.classList.remove('opacity-0'), 10);
+        }
+
+        window.closeAboutEditModal = () => {
+            const m = document.getElementById('aboutEditModal');
+            m.classList.add('opacity-0');
+            document.body.style.overflow = '';
+            setTimeout(() => m.classList.add('hidden'), 300);
+        }
+
+        window.insertFormatTag = (tagType) => {
+            const textarea = document.getElementById('aboutEditDesc');
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const text = textarea.value;
+            const selection = text.substring(start, end);
+            let injection = '';
+
+            switch(tagType) {
+                case 'bold': injection = `<b>${selection || 'bold text'}</b>`; break;
+                case 'italic': injection = `<i>${selection || 'italic text'}</i>`; break;
+                case 'h3': injection = `<h3 class="font-heading text-3xl text-ancient-900 mt-6 mb-3">${selection || 'Heading'}</h3>`; break;
+                case 'center': injection = `<div class="text-center">${selection || 'centered text'}</div>`; break;
+                case 'image': injection = `\n<img src="PASTE_IMAGE_URL_HERE" class="w-full md:w-3/4 mx-auto my-8 rounded shadow-sm border border-ancient-100" alt="Embedded Project Image">\n`; break;
+            }
+
+            textarea.value = text.substring(0, start) + injection + text.substring(end);
+            textarea.focus();
+            textarea.selectionStart = start + injection.length;
+            textarea.selectionEnd = start + injection.length;
+        }
+
+        window.saveAboutContent = async () => {
+            const payload = {
+                title: document.getElementById('aboutEditTitle').value,
+                desc: document.getElementById('aboutEditDesc').value
+            };
+            
+            if(db) {
+                await setDoc(doc(db, "site_content", "about"), payload);
+            } else {
+                window.siteContent['about'] = payload;
+                window.renderSiteData();
+            }
+            window.closeAboutEditModal();
+        }
+
+
+        // --- EDITOR MODAL DB LOGIC ---
+        window.openEditModal = (id = null) => {
+            document.getElementById('locationList').innerHTML = '';
+            
+            if (id) {
+                const f = window.festivals.find(x => x.id === id);
+                if (!f) return;
+                document.getElementById('modalTitle').innerText = 'Edit Entry';
+                document.getElementById('inpId').value = f.id;
+                document.getElementById('displayId').innerText = f.id; // Added
+                document.getElementById('inpSlug').value = f.slug || ''; // Added
+                
+                const fields = ['Name', 'Variants', 'Trismegistos', 'Type', 'Subtype', 'Status', 'Freq', 'Dur', 'AttestedSince', 'AttestedUntil', 'Dates', 'Contests', 'Rituals', 'Buildings', 'Desc', 'Persons', 'Biblio'];
+                fields.forEach(k => {
+                    const el = document.getElementById('inp' + k);
+                    if (el) el.value = f[k.charAt(0).toLowerCase() + k.slice(1)] || '';
+                });
+                
+                document.getElementById('inpDeities').value = (f.deities || []).join(', ');
+                document.getElementById('inpTags').value = (f.tags || []).join(', ');
+                
+                if (f.locations) f.locations.forEach(l => window.addLocationInput(l.name, l.lat, l.lng));
+            } else {
+                document.getElementById('modalTitle').innerText = 'New Entry';
+                document.getElementById('editForm').reset();
+                document.getElementById('inpId').value = '';
+                document.getElementById('displayId').innerText = 'Auto-generated on save'; // Added
+                document.getElementById('inpSlug').value = ''; // Added
+                window.addLocationInput();
+            }
+            document.getElementById('editModal').classList.remove('hidden');
+        };
+
+        window.closeEditModal = () => document.getElementById('editModal').classList.add('hidden');
+
+        window.addLocationInput = (n='', lat='', lng='') => {
+            const div = document.createElement('div');
+            div.className = "flex gap-4 items-center mb-3 location-row bg-white border border-ancient-200 p-2 rounded shadow-sm";
+            div.innerHTML = `
+                <input type="text" placeholder="Place Name" class="loc-name w-1/2 border border-ancient-200 rounded py-2 px-3 text-sm focus:outline-none focus:border-ancient-400" value="${n}">
+                <input type="number" placeholder="Lat" step="0.0001" class="loc-lat w-1/4 border border-ancient-200 rounded py-2 px-3 text-sm focus:outline-none focus:border-ancient-400" value="${lat}">
+                <input type="number" placeholder="Lng" step="0.0001" class="loc-lng w-1/4 border border-ancient-200 rounded py-2 px-3 text-sm focus:outline-none focus:border-ancient-400" value="${lng}">
+                <button type="button" onclick="this.parentElement.remove()" class="text-ancient-400 hover:text-[#D9534F] px-2 transition-colors"><i class="fa-solid fa-trash"></i></button>
+            `;
+            document.getElementById('locationList').appendChild(div);
+        }
+
+        window.saveRecord = async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('inpId').value;
+            const rawName = document.getElementById('inpName').value;
+            // Generate slug automatically if left blank
+            const slug = document.getElementById('inpSlug').value.trim() || window.generateSlug(rawName);
+
+            const locs = Array.from(document.querySelectorAll('.location-row')).map(r => ({
+                name: r.querySelector('.loc-name').value, lat: parseFloat(r.querySelector('.loc-lat').value) || null, lng: parseFloat(r.querySelector('.loc-lng').value) || null
+            })).filter(l => l.name);
+
+            const payload = {
+                name: rawName,
+                slug: slug, // Added
+                variants: document.getElementById('inpVariants').value,
+                type: document.getElementById('inpType').value,
+                subtype: document.getElementById('inpSubtype').value,
+                status: document.getElementById('inpStatus').value,
+                frequency: document.getElementById('inpFreq').value,
+                duration: document.getElementById('inpDur').value,
+                attestedSince: document.getElementById('inpAttestedSince').value,
+                attestedUntil: document.getElementById('inpAttestedUntil').value,
+                dates: document.getElementById('inpDates').value,
+                contests: document.getElementById('inpContests').value,
+                rituals: document.getElementById('inpRituals').value,
+                buildings: document.getElementById('inpBuildings').value,
+                description: document.getElementById('inpDesc').value,
+                persons: document.getElementById('inpPersons').value,
+                biblio: document.getElementById('inpBiblio').value,
+                trismegistos: document.getElementById('inpTrismegistos').value,
+                deities: document.getElementById('inpDeities').value.split(',').map(s=>s.trim()).filter(Boolean),
+                tags: document.getElementById('inpTags').value.split(',').map(s=>s.trim()).filter(Boolean),
+                locations: locs
+            };
+
+            try {
+                if (db) {
+                    if (id) await updateDoc(doc(db, "festivals", id), payload); else await addDoc(collection(db, "festivals"), payload);
+                } else {
+                    if (id) { const idx = window.festivals.findIndex(f => f.id === id); if (idx > -1) window.festivals[idx] = { id, ...payload }; } 
+                    else window.festivals.push({ id: "mock_" + Date.now(), ...payload });
+                    window.renderAll();
+                }
+                window.closeEditModal();
+                if(window.activeDbView === 'grid' || window.activeDbView === 'table') window.switchDbView(window.activeDbView);
+            } catch (err) { alert("Failed to save entry. Check console."); console.error(err); }
+        };
+
+        window.deleteRecord = async (id) => {
+            if (!id) return;
+            if (confirm("Are you sure you want to permanently delete this record?")) {
+                if (db) await deleteDoc(doc(db, "festivals", id));
+                else { window.festivals = window.festivals.filter(f => f.id !== id); window.renderAll(); }
+                window.closeEditModal(); window.closeDetailModal();
+            }
+        }
+        window.downloadBackup = () => {
+    // 1. Check if there is data to export
+    if (!window.festivals || window.festivals.length === 0) {
+        alert("No database entries available to export.");
+        return;
+    }
+
+    // 2. Convert the local array to a beautifully formatted JSON string
+    // The '2' adds indentation for human readability
+    const dataString = JSON.stringify(window.festivals, null, 2);
+    
+    // 3. Create a Blob object representing the data as a JSON file
+    const blob = new Blob([dataString], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    
+    // 4. Create a temporary anchor element to trigger the download
+    const downloadLink = document.createElement("a");
+    downloadLink.href = url;
+    
+    // 5. Generate a dynamic filename with today's date for version control
+    const dateStr = new Date().toISOString().split('T')[0];
+    downloadLink.download = `festivals_db_backup_${dateStr}.json`;
+    
+    // 6. Append, click, and clean up
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
+    URL.revokeObjectURL(url); // Free up memory
+};
+
+        // --- SEARCH, MAP & DATABASE UI LOGIC ---
+        window.setupSearchListeners = () => {
+            const performSearch = () => {
+                const q = document.getElementById('searchInput').value.toLowerCase();
+                const dQ = document.getElementById('advDeity').value.toLowerCase();
+                const tQ = document.getElementById('advTime').value.toLowerCase();
+                const sQ = document.getElementById('advStatus').value.toLowerCase();
+
+                if (!q && !dQ && !tQ && !sQ) { window.closeSearchPanel(); window.clearMapHighlights(); return; }
+
+                const results = window.festivals.filter(f => {
+                    const textMatch = !q || [f.name, f.variants, f.description, (f.tags||[]).join(' '), (f.locations||[]).map(l=>l.name).join(' ')].some(txt => txt && txt.toLowerCase().includes(q));
+                    const deityMatch = !dQ || (f.deities||[]).some(d => d.toLowerCase().includes(dQ));
+                    const timeMatch = !tQ || (f.attestedSince && f.attestedSince.toLowerCase().includes(tQ)) || (f.attestedUntil && f.attestedUntil.toLowerCase().includes(tQ));
+                    const statusMatch = !sQ || (f.status && f.status.toLowerCase().includes(sQ)) || (f.tags||[]).some(t => t.toLowerCase().includes(sQ));
+                    return textMatch && deityMatch && timeMatch && statusMatch;
+                });
+                
+                window.renderSearchResults(results); window.highlightMapForResults(results, q);
+            };
+            ['searchInput', 'advDeity', 'advTime', 'advStatus'].forEach(id => document.getElementById(id).addEventListener('input', performSearch));
+        };
+
+        window.renderSearchResults = (results) => {
+            const panel = document.getElementById('searchResultsPanel');
+            const list = document.getElementById('searchResultsList');
+            document.getElementById('resultCount').innerText = results.length;
+            list.innerHTML = '';
+
+            if (results.length > 0) {
+                panel.classList.remove('-translate-x-[120%]', 'opacity-0');
+                results.forEach(f => {
+                    const div = document.createElement('div');
+                    div.className = "p-3 bg-white/80 hover:bg-white rounded border border-ancient-100 cursor-pointer transition-colors shadow-sm mb-2";
+                    div.onclick = () => { window.openDetailModal(f.id, true); window.zoomToLocation(f); };
+                    div.innerHTML = `<div class="flex justify-between items-start"><h4 class="font-heading text-ancient-900 font-bold leading-tight">${f.name}</h4><span class="text-[10px] bg-ancient-100 text-ancient-600 px-1.5 rounded uppercase">${f.type || 'Fest'}</span></div>
+                        <p class="text-xs text-ancient-500 font-greek truncate mt-1">${f.variants || ''}</p>
+                        <div class="mt-2 flex gap-2 text-[9px] text-ancient-400 font-bold uppercase tracking-wider"><i class="fa-solid fa-map-pin"></i> ${(f.locations && f.locations[0]?.name) || 'Unknown'}</div>`;
+                    list.appendChild(div);
+                });
+            } else {
+                list.innerHTML = `<div class="p-4 text-center text-ancient-400 italic text-sm">No matches found.</div>`;
+                panel.classList.remove('-translate-x-[120%]', 'opacity-0');
+            }
+        };
+
+        window.toggleAdvSearch = () => { const p=document.getElementById('advSearchPanel'); p.classList.toggle('hidden'); p.classList.toggle('flex'); }
+        window.closeSearchPanel = () => document.getElementById('searchResultsPanel').classList.add('-translate-x-[120%]', 'opacity-0');
+
+        window.initMap = () => {
+            if(!window.map) {
+                window.map = L.map('map', { zoomControl: false }).setView([29.0, 31.0], 6);
+                L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png').addTo(window.map);
+            }
+        };
+        
+        window.zoomToLocation = (f) => { if (f.locations?.length > 0 && f.locations[0].lat) window.map.flyTo([f.locations[0].lat, f.locations[0].lng], 9, { animate: true, duration: 1 }); }
+        
+        window.renderMapMarkers = () => {
+            window.markers.forEach(m => window.map.removeLayer(m)); window.markers = [];
+            if (!window.isMapVisible) return;
+            const groups = {};
+            window.festivals.forEach(f => {
+                (f.locations||[]).forEach(loc => { if (loc.lat) { const k=`${loc.lat},${loc.lng}`; if(!groups[k]) groups[k]={...loc, items:[]}; groups[k].items.push(f); } });
+            });
+            Object.values(groups).forEach(g => {
+                const m = L.circleMarker([g.lat, g.lng], { color: '#8C7355', fillColor: '#F9F7F2', fillOpacity: 1, radius: 8, weight: 2 }).addTo(window.map);
+                m.groupName = g.name;
+                m.bindPopup(`<div class='font-body text-center p-2'><div class='font-bold text-[10px] uppercase'>${g.name}</div>${g.items.map(i=>`<div onclick="window.location.hash = '#/festival/${i.slug || i.id}'" class="cursor-pointer font-heading text-lg hover:underline">${i.name}</div>`).join('')}</div>`);
+                m.on('mouseover', function(){this.openPopup()}); window.markers.push(m);
+            });
+        };
+
+        window.clearMapHighlights = () => window.markers.forEach(m => { if(m.getElement()) m.getElement().classList.remove('marker-highlight'); m.setStyle({color: '#8C7355'}); });
+        window.highlightMapForResults = (res, query) => {
+            window.clearMapHighlights();
+            if (res.length === 0) return;
+            const locs = new Set(); res.forEach(f => (f.locations||[]).forEach(l => locs.add(l.name)));
+            window.markers.forEach(m => { if(locs.has(m.groupName)) { if(m.getElement()) m.getElement().classList.add('marker-highlight'); m.setStyle({color: '#D9534F'}); } });
+        };
+
+        window.toggleMapVisibility = () => {
+            window.isMapVisible = !window.isMapVisible;
+            document.getElementById('map').style.opacity = window.isMapVisible ? '1' : '0';
+            document.getElementById('mapToggleText').innerText = window.isMapVisible ? "Hide Map" : "Show Map";
+            const g = document.getElementById('viewGrid');
+            if(window.isMapVisible) { g.classList.add('bg-transparent', 'pointer-events-none'); g.classList.remove('bg-ancient-50', 'pointer-events-auto'); } 
+            else { g.classList.remove('bg-transparent', 'pointer-events-none'); g.classList.add('bg-ancient-50', 'pointer-events-auto'); }
+            window.renderMapMarkers();
+        };
+
+        window.activeDbView = 'map';
+        window.switchMode = (mode) => {
+            const lV = document.getElementById('landing-view'), dV = document.getElementById('database-view');
+            if(mode==='database'){ 
+                lV.style.display='none'; dV.classList.remove('hidden'); 
+                document.querySelectorAll('.nav-sub-link').forEach(e => e.classList.add('hidden'));
+                document.getElementById('nav-enter-db-btn').classList.add('hidden'); 
+                document.getElementById('nav-db-actions').classList.replace('hidden','flex'); 
+                document.getElementById('nav-db-title').classList.replace('hidden','flex'); 
+                document.getElementById('nav-db-search').classList.replace('hidden','flex'); 
+                window.initMap(); window.renderAll(); window.switchDbView('map'); 
+            }
+            else { 
+                lV.style.display='block'; dV.classList.add('hidden'); 
+                document.querySelectorAll('.nav-sub-link').forEach(e => e.classList.remove('hidden'));
+                document.getElementById('nav-enter-db-btn').classList.remove('hidden'); 
+                document.getElementById('nav-db-actions').classList.replace('flex','hidden'); 
+                document.getElementById('nav-db-title').classList.replace('flex','hidden'); 
+                document.getElementById('nav-db-search').classList.replace('flex','hidden'); 
+            }
+        };
+
+        window.switchDbView = (view) => {
+            if (view === 'table' && !window.isAdmin) return;
+
+            window.activeDbView = view;
+            document.getElementById('viewGrid').classList.add('hidden'); 
+            document.getElementById('viewTable').classList.add('hidden');
+            
+            // FIX: Safely toggle active states without wiping out the 'hidden' class
+            ['Map', 'Grid', 'Table'].forEach(v => {
+                const btn = document.getElementById('btnView' + v);
+                btn.classList.remove('bg-ancient-100', 'shadow-sm', 'text-ancient-800');
+                btn.classList.add('hover:bg-ancient-50', 'text-ancient-600');
+            });
+
+            // Highlight the active button
+            const activeBtn = document.getElementById('btnView' + (view.charAt(0).toUpperCase() + view.slice(1)));
+            activeBtn.classList.remove('hover:bg-ancient-50', 'text-ancient-600');
+            activeBtn.classList.add('bg-ancient-100', 'shadow-sm', 'text-ancient-800');
+            
+            if(view==='map'){ 
+                document.getElementById('mapContainer').style.display='block'; 
+                document.getElementById('mapToggleContainer').classList.add('hidden'); 
+                if(window.map) window.map.invalidateSize(); 
+            } else if(view==='grid'){ 
+                document.getElementById('viewGrid').classList.remove('hidden'); 
+                document.getElementById('mapToggleContainer').classList.remove('hidden'); 
+                
+                const g = document.getElementById('viewGrid');
+                if(window.isMapVisible) { g.classList.add('pointer-events-none'); g.classList.remove('bg-ancient-50', 'pointer-events-auto'); } 
+                else { g.classList.remove('pointer-events-none'); g.classList.add('bg-ancient-50', 'pointer-events-auto'); }
+            } else { 
+                document.getElementById('viewTable').classList.remove('hidden'); 
+                document.getElementById('mapToggleContainer').classList.add('hidden'); 
+            }
+        };
+
+        
+
+window.renderAll = () => {
+    window.renderMapMarkers();
+    const gc = document.getElementById('gridContainer');
+    if (window.festivals.length === 0) {
+        gc.innerHTML = `<div class="col-span-full mt-4 flex justify-center pointer-events-auto"><div class="text-center p-12 bg-white/95 backdrop-blur-md rounded shadow border border-ancient-200 w-full max-w-4xl"><h3 class="font-heading text-3xl text-ancient-900 mb-4">No Records Found</h3><p class="font-body text-ancient-600">The database is currently empty. ${window.isAdmin ? 'Click the + button above to add entries.' : ''}</p></div></div>`;
+    } else {
+        // 1. Fuller Grid Card Preview
+        gc.innerHTML = window.festivals.map(f => `
+            <div onclick="window.location.hash = '#/festival/${f.slug || f.id}'" class="glass-panel group pointer-events-auto cursor-pointer bg-white/95 rounded-sm shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-ancient-100 overflow-hidden relative flex flex-col h-[220px]">
+                <div class="h-1 bg-ancient-300 w-full shrink-0 group-hover:bg-[#A68F73] transition-colors"></div>
+                <div class="p-6 flex flex-col flex-1">
+                    <div class="flex justify-between items-start mb-3"><span class="text-[10px] font-bold uppercase tracking-widest text-ancient-400">${f.type || 'Festival'}</span>${f.status ? `<span class="text-[10px] bg-ancient-100 text-ancient-800 px-2 py-0.5 rounded">${f.status.split(',')[0]}</span>` : ''}</div>
+                    <h3 class="font-heading text-2xl text-ancient-900 mb-1 truncate group-hover:text-ancient-600 transition-colors">${f.name}</h3>
+                    <p class="text-sm text-ancient-500 font-greek truncate mb-auto">${f.variants || ''}</p>
+                    <div class="mt-4 space-y-2 text-[10px] font-bold uppercase tracking-wider text-ancient-600">
+                        <div class="flex items-center gap-2 truncate"><i class="fa-solid fa-location-dot w-3 text-ancient-400"></i><span>${(f.locations||[]).map(l=>l.name).join(', ') || 'Unknown'}</span></div>
+                        <div class="flex items-center gap-2 truncate"><i class="fa-regular fa-calendar w-3 text-ancient-400"></i><span>${f.dates || f.attestedSince || 'Date unknown'}</span></div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // 2. Full Content Table Rendering (Admin Only)
+    if(window.isAdmin) {
+        document.getElementById('tableBody').innerHTML = window.festivals.map(f => `
+            <tr class="border-b border-ancient-100 hover:bg-ancient-50 transition-colors">
+                <td class="p-4 text-xs font-mono text-ancient-400">#${f.id}</td>
+                <td class="p-4"><div class="font-heading text-lg text-ancient-900">${f.name}</div><div class="font-greek text-sm text-ancient-500">${f.variants || ''}</div></td>
+                <td class="p-4 text-sm"><span class="block">${f.type || '-'}</span><span class="text-[10px] uppercase text-ancient-500">${f.status || '-'}</span></td>
+                <td class="p-4 text-sm"><span class="block">${f.dates || '-'}</span><span class="text-[10px] uppercase text-ancient-500">${f.frequency || '-'}</span></td>
+                <td class="p-4 text-sm"><span class="block">${(f.locations||[]).map(l=>l.name).join(', ') || '-'}</span><span class="text-[10px] uppercase text-ancient-500">${f.buildings || '-'}</span></td>
+                <td class="p-4 text-sm"><span class="block truncate max-w-[150px]">${f.rituals || '-'}</span><span class="text-[10px] uppercase text-ancient-500 truncate max-w-[150px] block">${f.contests || '-'}</span></td>
+                <td class="p-4 text-sm truncate max-w-[200px]">${f.description || '-'}</td>
+                <td class="p-4 text-sm truncate max-w-[150px]">${f.biblio || '-'}</td>
+                <td class="p-4 text-right sticky right-0 bg-white border-l border-ancient-100"><button onclick="window.openEditModal('${f.id}')" class="text-ancient-400 hover:text-ancient-800 px-3 py-1 bg-ancient-50 rounded transition-colors shadow-sm"><i class="fa-solid fa-pen"></i></button></td>
+            </tr>
+        `).join('');
+    }
+};
+
+        window.initScrollObserver = () => { const o = new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('active');}})); document.querySelectorAll('.reveal-up').forEach(el=>o.observe(el)); };
+
+        window.openDetailModal = (id, split=false) => { 
+            const f = window.festivals.find(x => x.id === id); 
+            if (!f) return;
+            window.currentRecordId = id;
+
+            // Utility to conditionally render fields and safely handle undefined/empty data
+            const setVal = (elId, rowId, blockId, val, isHtml = false) => {
+                const el = document.getElementById(elId);
+                const row = document.getElementById(rowId);
+                
+                // CRITICAL FIX: Safely check that val exists and is not an empty string
+                const hasData = val !== undefined && val !== null && String(val).trim() !== '';
+                
+                if (hasData) {
+                    if(isHtml) el.innerHTML = val; else el.innerText = val;
+                    if(row) row.classList.remove('hidden');
+                    if(blockId) document.getElementById(blockId).classList.remove('hidden');
+                } else {
+                    if(row) row.classList.add('hidden');
+                }
+            };
+
+            // Reset all structural blocks initially (prevents artifacting from previous entry)
+            ['block-time', 'block-geo', 'block-cult', 'block-desc', 'block-persons', 'block-biblio', 'block-tags'].forEach(id => {
+                const el = document.getElementById(id);
+                if(el) el.classList.add('hidden');
+            });
+
+            // 1. Header & Titles
+            document.getElementById('detailTitle').innerText = f.name;
+            document.getElementById('detailVariants').innerText = f.variants || '';
+            
+            // Dynamic Badges
+            let badgesHtml = `<span class="px-3 py-1.5 rounded-sm text-[10px] font-bold uppercase tracking-widest border border-ancient-300 text-ancient-600 bg-white shadow-sm">${f.type || 'FESTIVAL'}</span>`;
+            if (f.subtype) badgesHtml += `<span class="px-2 py-1.5 rounded-sm text-[9px] font-bold uppercase tracking-widest bg-ancient-100 text-ancient-600">${f.subtype}</span>`;
+            if (f.status) badgesHtml += `<span class="px-2 py-1.5 rounded-sm text-[9px] font-bold uppercase tracking-widest bg-ancient-200 text-ancient-800">${f.status}</span>`;
+
+            // 📘 Safe injection check
+            const badgeContainer = document.getElementById('detailHeaderBadges');
+            if (badgeContainer) {
+                badgeContainer.innerHTML = badgesHtml;
+            } else {
+                console.warn("Missing ID: 'detailHeaderBadges' in DOM.");
+            }
+
+            // 2. Chronology
+            let timeStr = [];
+            if(f.attestedSince) timeStr.push(`Since: ${f.attestedSince}`);
+            if(f.attestedUntil) timeStr.push(`Until: ${f.attestedUntil}`);
+            if(f.duration) timeStr.push(`(${f.duration} Days)`);
+            setVal('detailTime', 'row-attested', 'block-time', timeStr.join(' '));
+            setVal('detailDates', 'row-dates', 'block-time', f.dates);
+            setVal('detailFreq', 'row-freq', 'block-time', f.frequency);
+
+            // 3. Geography
+            const locs = (f.locations || []).map(l => `<div class="mb-1"><i class="fa-solid fa-map-pin text-ancient-400 mr-2 text-[10px]"></i>${l.name} ${l.lat ? `<span class="text-[9px] text-ancient-400 ml-1">(${l.lat}, ${l.lng})</span>` : ''}</div>`).join('');
+            setVal('detailLocations', 'row-locations', 'block-geo', locs, true);
+            
+            const tmHtml = f.trismegistos ? `<a href="https://www.trismegistos.org/place/${f.trismegistos}" target="_blank" class="text-ancient-600 hover:text-[#D9534F] underline transition-colors">${f.trismegistos} <i class="fa-solid fa-arrow-up-right-from-square text-[8px] ml-1"></i></a>` : '';
+            setVal('detailTrismegistos', 'row-tm', 'block-geo', tmHtml, true);
+            setVal('detailBuildings', 'row-buildings', 'block-geo', f.buildings);
+
+            // 4. Cultic
+            const deities = (f.deities || []).map(d => `<span class="px-2.5 py-1 bg-ancient-50 border border-ancient-200 rounded text-xs text-ancient-800 shadow-sm">${d}</span>`).join('');
+            setVal('detailDeities', 'row-deities', 'block-cult', deities, true);
+            setVal('detailRituals', 'row-rituals', 'block-cult', f.rituals);
+            setVal('detailContests', 'row-contests', 'block-cult', f.contests);
+
+            // 5. Description
+            setVal('detailDesc', 'block-desc', 'block-desc', f.description || 'No description provided.');
+
+            // 6. Meta
+            setVal('detailPersons', 'block-persons', 'block-persons', f.persons);
+            setVal('detailBiblio', 'block-biblio', 'block-biblio', f.biblio);
+            
+            const tags = (f.tags || []).map(t => `<span class="text-[9px] font-bold uppercase tracking-widest text-ancient-500 border border-ancient-200 px-2 py-1 rounded bg-white">#${t}</span>`).join('');
+            setVal('detailTags', 'block-tags', 'block-tags', tags, true);
+
+            // Open Modal
+            document.getElementById('detailModal').classList.remove('hidden');
+            window.resizeModal(split ? 'split' : 'full');
+            setTimeout(() => document.getElementById('detailCard').classList.remove('scale-95','opacity-0'), 10);
+        };
+
+        window.executeCloseDetailModal = () => { 
+            document.getElementById('detailCard').classList.add('scale-95','opacity-0'); 
+            setTimeout(()=>document.getElementById('detailModal').classList.add('hidden'), 300); 
+        };
+
+        // Re-map the close button clicks to update the browser history
+        window.closeDetailModal = () => {
+            window.location.hash = '#/database'; 
+        };
+
+        window.resizeModal = (s) => { 
+            const m = document.getElementById('detailModal'); 
+            if (s === 'full') {
+                // Remove split view classes
+                m.classList.remove('right-4', 'w-[45%]', 'left-auto', 'justify-end');
+                // Ensure full view classes are present (clearing the h-20 header)
+                m.classList.add('top-24', 'bottom-4', 'inset-x-4', 'justify-center');
+            } else {
+                // Remove full view classes
+                m.classList.remove('inset-x-4', 'justify-center');
+                // Apply split view classes (anchored right, clearing header)
+                m.classList.add('top-24', 'bottom-4', 'right-4', 'w-[45%]', 'left-auto', 'justify-end');
+            } 
+        };
+
+    </script>
+</body>
+</html>
